@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecommerce Website</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+ 
+<body>
+
+  <!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary d-none d-lg-flex">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand text-dark d-flex align-items-center gap-2 mb-3" href="#">
+          <i class="fa-solid fa-bag-shopping text-white bg-primary p-1 rounded"></i>
+          <span class="fw-bold fs-5 text-primary" >Brand</span>
+        </a>
+
+    <!-- Toggler for mobile view -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+<form class="d-flex me-auto" role="search" id="desktopSearchForm">
+  <input class="form-control me-2" type="search" id="desktopSearchInput" placeholder="Search" aria-label="Search" />
+
+  <!-- Category Dropdown -->
+  <div class="dropdown me-2">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="desktopCategoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      All Category
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item category-option" href="#">Mobile Accessories</a></li>
+      <li><a class="dropdown-item category-option" href="#">Electronics</a></li>
+      <li><a class="dropdown-item category-option" href="#">Modern Tech</a></li>
+      <li><a class="dropdown-item category-option" href="#">Clothes and Wear</a></li>
+      <li><a class="dropdown-item category-option" href="#">Home Interiors</a></li>
+      <li><a class="dropdown-item category-option" href="#">Machinery Tools</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item category-option" href="#">Something Else Here</a></li>
+    </ul>
+  </div>
+
+  <input type="hidden" name="category" id="desktopSelectedCategory" value="All Category" />
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+
+      <!-- Right side: Icons -->
+      <ul class="navbar-nav d-flex flex-row justify-content-end align-items-center">
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="profile.html">
+            <i class="fa-solid fa-user" style="font-size: 20px;"></i><br />
+            <small>Profile</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="message.html">
+            <i class="fa-solid fa-message" style="font-size: 20px;"></i><br />
+            <small>Messages</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="orders.html">
+            <i class="fa-solid fa-heart" style="font-size: 20px;"></i><br />
+            <small>Orders</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="cartpage.html">
+            <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i><br />
+            <small>Cart</small>
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAVBAR -->
+<nav class="navbar bg-white shadow-sm d-lg-none">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+
+   <!-- Left: Hamburger + Brand together -->
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <i class="fa-solid fa-bars fs-4"></i>
+      </button>
+      <a class="navbar-brand fw-bold text-primary d-flex gap-2 m-0" href="#">
+        <i class="fa-solid fa-bag-shopping bg-primary text-white p-1 rounded"></i>
+        Brand
+      </a>
+    </div>
+
+
+    <!-- Right Icons -->
+    <div class="d-flex align-items-center gap-3">
+      <a href="cartpage.html" class="text-dark"><i class="fa-solid fa-cart-shopping fs-5"></i></a>
+      <a href="profile.html" class="text-dark"><i class="fa-solid fa-user fs-5"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- Offcanvas Sidebar Menu -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+  <div class="offcanvas-header " style="height: 120px; background-color:rgb(248, 242, 242)">
+ <div class="d-flex align-items-center gap-2">
+  <i class="fa-regular fa-circle-user fs-2"></i> 
+ 
+    <a href="#" class="text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#signInModal">Sign in</a>|
+    <a href="#" class="text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#registerModal">Register</a>
+
+</div>
+
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-unstyled">
+      <a href="index.html" class="text-dark text-decoration-none"><li class="mb-3"><i class="fa-solid fa-home me-2"></i> Home</li></a>
+      <ul class="list-unstyled">
+
+  <!-- Categories (Parent) -->
+  <li class="mb-3">
+    <a class="text-dark text-decoration-none d-flex align-items-center" 
+       data-bs-toggle="collapse" href="#categoriesMenu" role="button" 
+       aria-expanded="false" aria-controls="categoriesMenu">
+      <i class="fa-solid fa-list me-2"></i> Categories
+      <i class="fa-solid fa-chevron-down ms-auto"></i>
+    </a>
+
+    <!-- Categories List -->
+    <ul class="collapse list-unstyled ps-4 mt-2" id="categoriesMenu">
+      <li class="mb-2">
+        <a href="product-list.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-tv me-2"></i> Electronics
+        </a>
+      </li>
+      <li class="mb-2">
+        <a href="product-list1.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-shirt me-2"></i> Fashion
+        </a>
+      </li>
+      <li class="mb-2">
+        <a href="product-list2.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-couch me-2"></i> Home & Outdoor
+        </a>
+      </li>
+    </ul>
+  </li>
+</ul>
+        <li class="mb-3">
+    <a class="text-dark text-decoration-none d-flex align-items-center" 
+       data-bs-toggle="collapse" href="#favoritesMenu" role="button" 
+       aria-expanded="false" aria-controls="favoritesMenu">
+      <i class="fa-regular fa-heart me-2"></i> Favorites
+      <i class="fa-solid fa-chevron-down ms-auto"></i>
+    </a>
+
+    <ul class="collapse list-unstyled ps-4 mt-2" id="favoritesMenu">
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">⌚ Smart Watch</a></li>
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">💻 Laptop</a></li>
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">📷 Camera</a></li>
+    </ul>
+  </li>
+      <a href="orders.html" class="text-dark text-decoration-none"><li class="mb-3"><i class="fa-solid fa-box me-2"></i> My orders</li></a>
+      <hr>
+      <li class="mb-3"><i class="fa-solid fa-globe me-2"></i> English | USD</li>
+      <a href="message.html" class=" text-dark text-decoration-none d-block"> <li class="mb-3"><i class="fa-solid fa-headset me-2"></i> Contact us</li></a> 
+      <li class="mb-3"><i class="fa-solid fa-building me-2"></i> About</li>
+      <hr>
+      <li style="padding: 5px; ">User agreement</li>
+      <li style="padding: 5px; ">Partnership</li>
+      <li style="padding: 5px; ">Privacy policy</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="signInModalLabel">Sign In</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="signinEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="signinEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="signinPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="signinPassword" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <small class="text-muted">Don't have an account? 
+          <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Register</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerModalLabel">Register</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="registerName" placeholder="Enter your name" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="registerEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="registerPassword" placeholder="Create a password" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <small class="text-muted">Already have an account? 
+          <a href="#" data-bs-toggle="modal" data-bs-target="#signInModal" data-bs-dismiss="modal">Sign In</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Mobile Search + Categories (hidden on desktop) -->
+<div class="container py-2">
+<form class="d-flex me-auto" role="search" id="mobileSearchForm">
+  <input class="form-control me-2" type="search" id="mobileSearchInput" placeholder="Search" aria-label="Search" />
+
+  <div class="dropdown me-2">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="mobileCategoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      All Category
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item category-option" href="#">Mobile Accessories</a></li>
+      <li><a class="dropdown-item category-option" href="#">Electronics</a></li>
+      <li><a class="dropdown-item category-option" href="#">Modern Tech</a></li>
+      <li><a class="dropdown-item category-option" href="#">Clothes and Wear</a></li>
+      <li><a class="dropdown-item category-option" href="#">Home Interiors</a></li>
+      <li><a class="dropdown-item category-option" href="#">Machinery Tools</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item category-option" href="#">Something Else Here</a></li>
+    </ul>
+  </div>
+
+  <input type="hidden" name="category" id="mobileSelectedCategory" value="All Category" />
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+
+  <!-- Category Pills -->
+  <div class="d-flex flex-wrap gap-2 mt-2">
+    <button class="btn btn-outline-secondary btn-sm rounded-pill">All category</button>
+    <button class="btn btn-outline-secondary btn-sm rounded-pill">Gadgets</button>
+    <button class="btn btn-outline-secondary btn-sm rounded-pill">Clothes</button>
+    <button class="btn btn-outline-secondary btn-sm rounded-pill">Accessories</button>
+  </div>
+</div>
+
+
+<!-- Main Navbar -->
+ <nav class="navbar navbar-light bg-tertiary border-top border-bottom d-none d-lg-flex">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap py-2">
+
+    <!-- Left side menu -->
+    <div class="d-flex align-items-center flex-wrap gap-3">
+      <a class="nav-link d-flex align-items-center gap-2 fw-semibold" href="#">
+        <i class="fa-solid fa-bars"></i>
+        All category
+      </a>
+      <a class="nav-link" href="offers.html">Hot offers</a>
+      <a class="nav-link" href="giftboxes.html">Gift boxes</a>
+      <a class="nav-link" href="projects.html">Projects</a>
+      <a class="nav-link" href="menuitem.html">Menu item</a>
+      <div class="dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="helpDropdown" role="button" data-bs-toggle="dropdown">
+          <i class=" nav-link "></i> Help
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="helpDropdown">
+          <li><a class="dropdown-item" href="#">Customer Service</a></li>
+          <li><a class="dropdown-item" href="#">FAQs</a></li>
+          <li><a class="dropdown-item" href="#">Live Chat</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right side: Ship to dropdown -->
+<div class="dropdown me-2">
+  <button id="flagdropdown" class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2 px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span id="countryName">Ship to</span>
+    <img id="flagImage" src="flags/Property 1=US.png" alt="US Flag" width="20" height="14">
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end p-2" id="flagMenu" style="min-width: 180px;">
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AE.png" width="20" height="14" alt="">UAE</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AU.png" width="20" height="14" alt="">Australia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=CN.png" width="20" height="14" alt="">China</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DE.png" width="20" height="14" alt="">Germany</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DK.png" width="20" height="14" alt="">Denmark</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=FR.png" width="20" height="14" alt="">France</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=RU.png" width="20" height="14" alt="">Russia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=US.png" width="20" height="14" alt="">United States</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="#">More countries...</a></li>
+  </ul>
+</div>
+
+
+  </div>
+</nav>
+
+
+<div class="container mt-4 " style="background-color:white">
+  <div class="row">
+    <!-- Left Sidebar: Category List -->
+    <div class="col-md-3  d-none d-lg-flex">
+      <ul class="list-group" style="padding: 0;">
+        <li class="list-group-item" >Mobile Accessories</li>
+        <li class="list-group-item">Electronics</li>
+        <li class="list-group-item">Modern tech</li>
+        <li class="list-group-item">Clothes and Wear</li>
+        <li class="list-group-item">Home Interiors</li>
+        <li class="list-group-item">Machinery tools</li>
+        <li class="list-group-item">Animal and Pets</li>
+        <li class="list-group-item">Kitchen Utensils</li>
+        <li class="list-group-item">More Categories</li>
+      </ul>
+    </div>
+
+    <div class="col-md-6 position-relative">
+      <img src="1.jpg" class="img-fluid rounded w-100" style="height: 365px; object-fit: cover;" alt="Product">
+      <div class="position-absolute top-50 start-0 translate-middle-y text-dark px-3 py-2 rounded-start">
+        <h5 class="mb-1">Latest Trending</h5>
+        <span>Electronic Items</span><br>
+        <a href="product-list.html"><button class="btn btn-outline-dark btn-sm mt-2 bg-light text-dark">Learn More</button></a>
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Cards -->
+    <div class="col-md-3 d-none d-lg-flex ">
+      <div class="card text-center mb-3">
+       <!-- User Welcome Card -->
+<div class="card-body text-dark text-center" style="background-color:rgb(197, 241, 254);">
+  <div>
+  <a href="#"><i class="fa-regular fa-user fa-2x mb-2"></i></a><br>
+  <div class="fw-semibold">Hi user, Let's get started</div>
+</div>
+
+  <!-- Join Now Button -->
+  <button class="btn btn-primary w-100 mt-2" style="height: 32px;" data-bs-toggle="modal" data-bs-target="#signupModal">
+    Join now
+  </button>
+
+  <!-- Login Button -->
+  <button class="btn btn-light text-primary w-100 mt-2" style="height: 32px;" data-bs-toggle="modal" data-bs-target="#loginModal">
+    Login
+  </button>
+</div>
+
+<!-- Signup Modal -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="signupModalLabel">Join Now</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Signup form -->
+        <input type="text" class="form-control mb-2" placeholder="Full Name">
+        <input type="email" class="form-control mb-2" placeholder="Email">
+        <input type="password" class="form-control mb-2" placeholder="Password">
+        <button class="btn btn-primary w-100">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Login form -->
+        <input type="email" id="login-email" class="form-control mb-2" placeholder="Email">
+        <input type="password" id="login-password" class="form-control mb-2" placeholder="Password">
+        <button id="login-btn" class="btn btn-primary w-100">Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+&nbsp;
+
+      <div class="card text-center mb-3">
+        <div class="card-body bg-warning text-dark">
+          <p class="card-text m-0">Send quotes with supplier preferences</p>
+        </div>
+      </div>
+
+      <div class="card text-center mb-3">
+        <div class="card-body" style="background-color: rgb(44, 197, 239); color: white;">
+          <p class="card-text m-0">Send quotes with supplier preferences</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<br>
+
+<!-- Deals Section -->
+<!-- Deals + Product Cards Section -->
+<div class="container my-5 ">
+  <div class="row g-3 align-items-stretch deal-row scroll-row">
+
+    <!-- Countdown Timer (2 columns) -->
+    <div class="col-md-2">
+      <div class="bg-white p-3 shadow-sm h-100 text-center rounded">
+        <h6 class="fw-bold">Deals & Offers</h6>
+        <div class="row mt-3">
+          <div class="col-6">
+            <i class="fa fa-clock text-danger"></i>
+            <p class="small m-0">04 Days</p>
+          </div>
+          <div class="col-6">
+            <i class="fa fa-clock text-danger"></i>
+            <p class="small m-0">13 Hours</p>
+          </div>
+          <div class="col-6 mt-2">
+            <i class="fa fa-clock text-danger"></i>
+            <p class="small m-0">34 Mins</p>
+          </div>
+          <div class="col-6 mt-2">
+            <i class="fa fa-clock text-danger"></i>
+            <p class="small m-0">56 Sec</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Cards (each col-md-2) -->
+    <div class="col-md-2 text-center">
+  <a href="product-list.html" class="text-decoration-none text-dark">
+    <div class="bg-white rounded shadow-sm p-2 h-100">
+      <img src="Image/tech/8.jpg" class="img-fluid rounded mb-2" alt="">
+      <p class="fw-semibold mb-1">Smart Watches</p>
+      <button class="btn btn-sm btn-danger rounded-pill px-3">-25%</button>
+    </div>
+  </a>
+</div>
+
+    <div class="col-md-2 text-center">
+      <a href="product-list.html" class="text-decoration-none text-dark">
+      <div class="bg-white rounded shadow-sm p-2 h-100">
+        <img src="Image/tech/7.jpg" class="img-fluid rounded mb-2" alt="">
+        <p class="fw-semibold mb-1">Laptops</p>
+        <button class="btn btn-sm btn-danger rounded-pill px-3">-15%</button>
+      </div>
+      </a>
+    </div>
+
+    <div class="col-md-2 text-center">
+        <a href="product-list.html" class="text-decoration-none text-dark">
+      <div class="bg-white rounded shadow-sm p-2 h-100">
+        <img src="Image/tech/6.jpg" class="img-fluid rounded mb-2" alt="">
+        <p class="fw-semibold mb-1">GoPro Cameras</p>
+        <button class="btn btn-sm btn-danger rounded-pill px-3">-40%</button>
+      </div>
+      </a>
+    </div>
+
+    <div class="col-md-2 text-center">
+        <a href="product-list.html" class="text-decoration-none text-dark">
+      <div class="bg-white rounded shadow-sm p-2 h-100">
+        <img src="Image/tech/5.jpg" class="img-fluid rounded mb-2" alt="">
+        <p class="fw-semibold mb-1">Headphones</p>
+        <button class="btn btn-sm btn-danger rounded-pill px-3">-25%</button>
+      </div>
+      </a>
+    </div>
+
+    <div class="col-md-2 text-center">
+        <a href="product-list.html" class="text-decoration-none text-dark">
+      <div class="bg-white rounded shadow-sm p-2 h-100">
+        <img src="Image/tech/3.jpg" class="img-fluid rounded mb-2" alt="">
+        <p class="fw-semibold mb-1">Canon Cameras</p>
+        <button class="btn btn-sm btn-danger rounded-pill px-3">-25%</button>
+      </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Deals + Product Cards Section -->
+<div class="container my-5">
+  <h5 class="fw-bold mb-3 d-lg-none">Home and Outdoor</h5> <!-- Mobile Title -->
+  <div class="row g-3 scroll-row">
+
+    <!-- First Column: Large Image -->
+    <div class="col-md-3 position-relative d-none d-lg-block">
+      <img src="home.jpg" class="img-fluid rounded w-100" style="height: 345px; object-fit: cover;" alt="Home Decor">
+      <div class="position-absolute top-0 start-0 mt-2 ms-3 px-4 py-3 bg-opacity-75 rounded shadow">
+        <h5 class="mb-1 fw-bold">Home and <br>Outdoor</h5>
+        <a href="product-list2.html"><button class="btn btn-sm btn-outline-dark bg-white text-dark mt-2">Source Now</button></a>
+      </div>
+    </div>
+
+    <!-- Repeating Column Structure -->
+    <div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Soft Chairs</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/1.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Kitchen mixers</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/9.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+<div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Sofa and Chair</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/6.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Blenders</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/11.webp" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+
+    <div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Kitchen dishes</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/5.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Home Appliance</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/7.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+
+   <div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Wasing Machines</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/10.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Coffee maker</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/interior/8.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+   
+
+  </div>
+      <!-- Mobile "Source Now" at end -->
+    <div class="col-8 col-md-2 text-center d-lg-none">
+      <div class="d-flex flex-column justify-content-center align-items-center h-100">
+        <a href="product-list2.html">
+          <button class="btn btn-primary px-4 bg-light text-primary">Source Now <i class="fa-solid fa-arrow-right text-primary"></i></button>
+        </a>
+      </div>
+    </div>
+</div>
+
+
+<div class="container my-5">
+   <h5 class="fw-bold mb-3 d-lg-none">Electronics & gadgets</h5> <!-- Mobile Title -->
+  <div class="row g-3 scroll-row">
+
+    <!-- First Column: Large Image -->
+    <div class="col-md-3 position-relative d-none d-lg-block">
+      <img src="Image/tech/gadget.jpg" class="img-fluid rounded w-100" style="height: 345px; object-fit: cover;" alt="Home Decor">
+      <div class="position-absolute top-0 start-0 mt-2 ms-3 px-4 py-3 bg-opacity-75 rounded shadow">
+        <h5 class="mb-1 fw-bold">Consumer <br>electronics and <br>gadgets</h5>
+        <a href="product-list.html"><button class="btn btn-sm btn-outline-dark bg-white text-dark mt-2">Source Now</button></a>
+      </div>
+    </div>
+
+    <!-- Repeating Column Structure -->
+    <div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Smart Watches</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/8.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Gaming Set</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/5.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+<div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">cameras</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/6.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">laptop and PC's</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/7.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+
+    <div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Headphones</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/9.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Smartphones</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/1.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+
+   <div class="col-md-2 d-flex flex-column justify-content-between">
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Electric Kettle</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/10.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+      <div class="position-relative bg-white rounded shadow-sm p-3 mb-3" style="height: 160px;">
+        <p class="fw-semibold position-absolute top-0 start-0 mt-2 ms-2 mb-0">Guitar</p>
+        <br><span class="text-secondary">From <br>USD 19</span>
+        <img src="Image/tech/12.jpg" class="position-absolute rounded-circle" style="width: 80px; height: 80px; bottom: 5px; right: 5px;" alt="Soft Chair">
+      </div>
+    </div>
+
+  </div>
+     <!-- Mobile "Source Now" at end -->
+    <div class="col-8 col-md-2 text-center d-lg-none">
+      <div class="d-flex flex-column justify-content-center align-items-center h-100">
+        <a href="product-list.html">
+          <button class="btn btn-primary px-4 bg-light text-primary">Source Now <i class="fa-solid fa-arrow-right text-primary"></i></button>
+        </a>
+      </div>
+    </div>
+</div>
+
+<section class="py-5" style="background: linear-gradient(rgba(0, 94, 255, 0.9), rgba(0, 94, 255, 0.9)), url('your-bg-image.jpg'); background-size: cover;">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Text Column -->
+      <div class="col-md-6 text-white mb-4 mb-md-0">
+        <h3 class="fw-bold mb-3">An easy way to send requests to all suppliers</h3>
+        <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
+      </div>
+      
+      <!-- Inquiry Box -->
+      <div class="col-md-6">
+        
+        <!-- Mobile: Button to toggle form -->
+        <button class="btn btn-primary d-lg-none mb-3" style="background-color:rgb(43, 43, 240)" type="button" data-bs-toggle="collapse" data-bs-target="#inquiryForm">
+          Send Inquiry
+        </button>
+        
+        <!-- Form (always visible on desktop, collapsible on mobile) -->
+        <div class="bg-white rounded shadow p-4 collapse d-lg-block" id="inquiryForm">
+          <h5 class="fw-bold mb-3">Send quote to suppliers</h5>
+
+          <form>
+            <div class="mb-3">
+              <input type="text" class="form-control" id="itemInput" placeholder="What item you need?" required>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" id="detailsInput" rows="3" placeholder="Type more details" required></textarea>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-8">
+                <input type="number" class="form-control" id="quantityInput" placeholder="Quantity" required min="1">
+              </div>
+              <div class="col-4">
+                <select class="form-select" id="unitSelect" required>
+                  <option value="pcs">Pcs</option>
+                  <option value="kg">Kg</option>
+                  <option value="liters">Liters</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Send inquiry</button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Recommended Items Section -->
+<section class="py-5">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Recommended items</h4>
+
+    <div class="d-flex flex-wrap">
+
+      <!-- Item 1 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/cloth/1.jpg" class="img-fluid mb-2" alt="T-shirt">
+          <h6 class="fw-semibold">$10.30</h6>
+          <p class="text-muted small mb-0">T-shirts with multiple colors, for men</p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/cloth/7.jpg" class="img-fluid mb-2" alt="Jacket">
+          <h6 class="fw-semibold">$20.00</h6>
+          <p class="text-muted small mb-0">Casual men’s </p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/cloth/3.jpg" class="img-fluid mb-2" alt="Coat">
+          <h6 class="fw-semibold">$12.50</h6>
+          <p class="text-muted small mb-0">Winter coat medium size</p>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/cloth/6.jpg" class="img-fluid mb-2" alt="Wallet">
+          <h6 class="fw-semibold">$34.00</h6>
+          <p class="text-muted small mb-0">Leather wallet for men</p>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/cloth/5.jpg" class="img-fluid mb-2" alt="Bag">
+          <h6 class="fw-semibold">$45.99</h6>
+          <p class="text-muted small mb-0">Travel bag for all seasons</p>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/tech/5.jpg" class="img-fluid mb-2" alt="Headphones">
+          <h6 class="fw-semibold">$8.99</h6>
+          <p class="text-muted small mb-0">Headset for gaming</p>
+        </div>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/tech/8.jpg" class="img-fluid mb-2" alt="Smartwatch">
+          <h6 class="fw-semibold">$25.00</h6>
+          <p class="text-muted small mb-0">Modern silver smartwatch</p>
+        </div>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="image/interior/3.jpg" class="img-fluid mb-2" alt="Pot">
+          <h6 class="fw-semibold">$15.30</h6>
+          <p class="text-muted small mb-0">Decorative kitchen pot</p>
+        </div>
+      </div>
+
+      <!-- Item 9 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="Image/tech/10.jpg" class="img-fluid mb-2" alt="Kettle">
+          <h6 class="fw-semibold">$18.95</h6>
+          <p class="text-muted small mb-0">Electric kettle 2L</p>
+        </div>
+      </div>
+
+      <!-- Item 10 -->
+      <div class="custom-col-5 p-2">
+        <div class="text-center border p-3 h-100">
+          <img src="Image/cloth/1.jpg" class="img-fluid mb-2" alt="Wallet">
+          <h6 class="fw-semibold">$10.99</h6>
+          <p class="text-muted small mb-0">Compact wallet design</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Extra Services -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Extra Services</h4>
+    <div class="row g-4">
+
+      <!-- Service 1 -->
+      <div class="col-6 col-md-3">
+        <div class="card h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalService1" style="cursor: pointer;">
+          <div class="position-relative" style="height: 100px;">
+            <img src="services/1.jpg" alt="Service 1" class="card-img-top w-100 h-100" style="object-fit: cover;">
+            <i class="fa-solid fa-magnifying-glass position-absolute"
+               style="bottom: 5px; right: 10px; font-size: 14px; background: white; padding: 12px; border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.2);"></i>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-semibold mb-1">Source form <br>Industry Hubs</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="col-6 col-md-3">
+        <div class="card h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalService2" style="cursor: pointer;">
+          <div class="position-relative" style="height: 100px;">
+            <img src="services/2.jpg" alt="Service 2" class="card-img-top w-100 h-100" style="object-fit: cover;">
+            <i class="fa-solid fa-box-archive position-absolute"
+               style="bottom: 5px; right: 10px; font-size: 14px; background: white; padding: 12px; border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.2);"></i>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-semibold mb-1">Customize your <br> Products</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="col-6 col-md-3">
+        <div class="card h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalService3" style="cursor: pointer;">
+          <div class="position-relative" style="height: 100px;">
+            <img src="services/3.jpg" alt="Service 3" class="card-img-top w-100 h-100" style="object-fit: cover;">
+            <i class="fa-solid fa-square-share-nodes position-absolute"
+               style="bottom: 5px; right: 10px; font-size: 14px; background: white; padding: 12px; border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.2);"></i>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-semibold mb-1">Fast reliable shipping <br> by ocean or air</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="col-6 col-md-3">
+        <div class="card h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalService4" style="cursor: pointer;">
+          <div class="position-relative" style="height: 100px;">
+            <img src="services/4.jpg" alt="Service 4" class="card-img-top w-100 h-100" style="object-fit: cover;">
+            <i class="fa-solid fa-shield-virus position-absolute"
+               style="bottom: 5px; right: 10px; font-size: 14px; background: white; padding: 12px; border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.2);"></i>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-semibold mb-1">Product monitoring <br>and inspection</h6>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MODALS -->
+
+<!-- Modal 1 -->
+<div class="modal fade" id="modalService1" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Source from Industry Hubs</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Access top-tier suppliers and partners from global industry hubs. Ensure quality and efficiency in your supply chain with trusted sources.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2 -->
+<div class="modal fade" id="modalService2" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Customize Your Products</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Tailor products to your brand needs — from design to packaging. We help you bring personalized products to life.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div class="modal fade" id="modalService3" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Fast Reliable Shipping</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Choose from affordable ocean freight or express air delivery. Our shipping partners ensure quick and safe delivery worldwide.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4 -->
+<div class="modal fade" id="modalService4" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Product Monitoring & Inspection</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Ensure product quality with real-time monitoring and third-party inspection before shipment.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Suppliers by Region</h4>
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3">
+
+      <!-- Region 1 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=AE.png" alt="Arab Emirates" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">Arab Emirates</h6>
+            <small class="text-muted">shopname.ae</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 2 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=AU.png" alt="Australia" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">Australia</h6>
+            <small class="text-muted">shopname.au</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 3 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=US.png" alt="USA" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">United States</h6>
+            <small class="text-muted">shopname.us</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 4 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=RU.png" alt="Russia" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">Russia</h6>
+            <small class="text-muted">shopname.ru</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 5 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/9.jpg" alt="India" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">Italy</h6>
+            <small class="text-muted">shopname.it</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 6 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=DK.png" alt="Arab Emirates" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">Denmark</h6>
+            <small class="text-muted">shopname.dk</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 7 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=FR.png" alt="Australia" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">France</h6>
+            <small class="text-muted">shopname.fr</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 8 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=AE.png" alt="USA" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">Arabic Emirates</h6>
+            <small class="text-muted">shopname.ae</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 9 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/Property 1=CN.png" alt="Russia" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">China</h6>
+            <small class="text-muted">shopname.cn</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region 10 -->
+      <div class="col">
+        <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm h-100">
+          <img src="flags/brit.webp" alt="India" width="24" class="me-3">
+          <div>
+            <h6 class="mb-1 fw-semibold">Great Britain</h6>
+            <small class="text-muted">shopname.co.uk</small>
+          </div>
+        </div>
+      </div>
+  
+
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5 border-top" style="background-color: lightgrey;">
+  <div class="container text-center">
+    <h5 class="fw-bold mb-2">Subscribe to our newsletter</h5>
+    <p class="text-muted mb-4">Get daily news on upcoming offers from many suppliers all over the world</p>
+    
+    <!-- Alert message placeholder -->
+    <div id="alertPlaceholder"></div>
+
+    <!-- Form -->
+    <form class="row justify-content-center g-2" id="subscribeForm">
+      <div class="col-md-6 col-10">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="fa-solid fa-envelope text-muted"></i>
+          </span>
+          <input type="email" class="form-control border-start-0" id="emailInput" aria-label="Email" placeholder="Email" required>
+        </div>
+      </div>
+      <div class="col-md-2 col-4">
+        <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+
+  <!-- Footer -->
+<footer class="bg-light text-secondary pt-5">
+  <div class="container">
+    <div class="row gx-4 gy-5">
+      
+      <!-- Brand & Social -->
+      <div class="col-md-2">
+        <a class="navbar-brand text-dark d-flex align-items-center gap-2 mb-3" href="#">
+          <i class="fa-solid fa-bag-shopping text-white bg-primary p-1 rounded"></i>
+          <span class="fw-bold fs-5 text-primary" >Brand</span>
+        </a>
+        <p class="small mb-3">Best information about the company gives here but now.</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+ <!-- About -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">About</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">About us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Find Store</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Categories</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Partnership -->
+
+        <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">Partnership</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">About us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Find Store</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Categories</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Information -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">Information</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Help Center</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Money Refund</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">shipping</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- For Users -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">For Users</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Login</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">register</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Settings</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">My Orders</a></li>
+        </ul>
+      </div>
+      <!-- Get the App -->
+<!-- Get the App (Adjusted to col-md-3 to fit the row properly) -->
+<div class="col-12 col-md-2">
+  <h6 class="text-uppercase fw-bold mb-3">Get App</h6>
+  <div class="d-flex flex-column gap-2">
+    <!-- App Store -->
+    <a href="#" class="d-flex align-items-center bg-dark text-white rounded-2 p-2 text-decoration-none">
+      <i class="fa-brands fa-apple fs-4 me-2"></i>
+      <div>
+        <small class="d-block lh-1">Download on the</small>
+        <strong class="lh-1">App Store</strong>
+      </div>
+    </a>
+
+    <!-- Google Play -->
+    <a href="#" class="d-flex align-items-center bg-dark text-white rounded-2 p-2 text-decoration-none">
+      <i class="fa-brands fa-google-play fs-4 me-2"></i>
+      <div>
+        <small class="d-block lh-1">Get it on</small>
+        <strong class="lh-1">Google Play</strong>
+      </div>
+    </a>
+  </div>
+</div>
+
+      
+    </div>
+
+    <hr class="mt-5 border-secondary" />
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small pb-3">
+      <p class="mb-2 mb-md-0">© 2025 Ecommerce</p>
+      <div class="d-flex gap-4">
+       <div class="footer-flag-dropdown dropdown me-2">
+  <button id="flagdropdown" class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2 px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="countryName">English</span>
+    <img class="flagImage" src="flags/Property 1=US.png" alt="US Flag" width="20" height="14">
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end p-2" id="flagMenu" style="min-width: 180px;">
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AE.png" width="20" height="14" alt="">UAE</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AU.png" width="20" height="14" alt="">Australia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=CN.png" width="20" height="14" alt="">China</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DE.png" width="20" height="14" alt="">Germany</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DK.png" width="20" height="14" alt="">Denmark</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=FR.png" width="20" height="14" alt="">France</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=RU.png" width="20" height="14" alt="">Russia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=US.png" width="20" height="14" alt="">United States</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="#">More countries...</a></li>
+  </ul>
+</div>
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+  // Attach submit for both forms
+  ["desktop", "mobile"].forEach(prefix => {
+    const form = document.getElementById(`${prefix}SearchForm`);
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const query = document.getElementById(`${prefix}SearchInput`).value.trim();
+        const category = document.getElementById(`${prefix}SelectedCategory`).value;
+        if (query !== "") {
+          window.location.href = `search.html?query=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}`;
+        } else {
+          alert("Please enter a search term.");
+        }
+      });
+    }
+  });
+
+  // Dropdown handling (shared for both desktop & mobile)
+  document.querySelectorAll(".dropdown-menu .category-option").forEach(option => {
+    option.addEventListener("click", function (e) {
+      e.preventDefault();
+      const selected = this.textContent.trim();
+
+      // Update desktop dropdown + hidden input if present
+      const desktopBtn = document.getElementById("desktopCategoryDropdown");
+      const desktopInput = document.getElementById("desktopSelectedCategory");
+      if (desktopBtn && desktopInput) {
+        desktopBtn.textContent = selected;
+        desktopInput.value = selected;
+      }
+
+      // Update mobile dropdown + hidden input if present
+      const mobileBtn = document.getElementById("mobileCategoryDropdown");
+      const mobileInput = document.getElementById("mobileSelectedCategory");
+      if (mobileBtn && mobileInput) {
+        mobileBtn.textContent = selected;
+        mobileInput.value = selected;
+      }
+    });
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    const flagOptions = document.querySelectorAll(".flag-option");
+    const countryName = document.getElementById("countryName");
+    const flagImage = document.getElementById("flagImage");
+
+    flagOptions.forEach(option => {
+      option.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const selectedFlag = this.querySelector("img").getAttribute("src");
+        const selectedCountry = this.textContent.trim();
+
+        flagImage.src = selectedFlag;
+        countryName.textContent = selectedCountry;
+      });
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const footerDropdown = document.querySelector(".footer-flag-dropdown");
+
+    if (!footerDropdown) return; // if footer doesn't exist, exit
+
+    const flagOptions = footerDropdown.querySelectorAll(".flag-option");
+    const countryName = footerDropdown.querySelector(".countryName");
+    const flagImage = footerDropdown.querySelector(".flagImage");
+
+    flagOptions.forEach(option => {
+      option.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const selectedFlag = this.querySelector("img").getAttribute("src");
+        const selectedCountry = this.textContent.trim();
+
+        flagImage.src = selectedFlag;
+        countryName.textContent = selectedCountry;
+      });
+    });
+  });
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // Handle "Create Account" button click
+  document.querySelector('#signupModal .btn-primary').addEventListener('click', function () {
+    const name = document.querySelector('#signupModal input[type="text"]').value;
+    const email = document.querySelector('#signupModal input[type="email"]').value;
+    const password = document.querySelector('#signupModal input[type="password"]').value;
+
+    if (name && email && password) {
+      // Simulate storing user info
+      localStorage.setItem('user', JSON.stringify({ name, email, password }));
+
+      // Close modal and show success
+      const signupModal = bootstrap.Modal.getInstance(document.getElementById('signupModal'));
+      signupModal.hide();
+
+      alert(`Welcome, ${name}! Your account has been created.`);
+    } else {
+      alert('Please fill in all fields');
+    }
+  });
+
+  
+   // Login
+  document.getElementById("login-btn").addEventListener("click", function () {
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!email || !password) {
+      alert("Please enter email and password");
+      return;
+    }
+
+    if (user && user.email === email && user.password === password) {
+      const modal = bootstrap.Modal.getInstance(document.getElementById("loginModal"));
+      modal.hide();
+      alert(`Welcome, ${user.name}!`);
+    } else {
+      alert("Invalid credentials");
+    }
+  });
+//services
+  const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+  tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+// inquiry form
+
+   const inquiryForm = document.getElementById('inquiryForm');
+  const inquiryAlert = document.getElementById('inquiryAlert');
+
+  inquiryForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Collect data
+    const item = document.getElementById('itemInput').value.trim();
+    const details = document.getElementById('detailsInput').value.trim();
+    const quantity = document.getElementById('quantityInput').value.trim();
+    const unit = document.getElementById('unitSelect').value;
+
+    // Simple check
+    if (!item || !details || !quantity || !unit || quantity <= 0) {
+      showInquiryAlert('Please fill out all fields correctly.', 'danger');
+      return;
+    }
+
+    // Simulate sending inquiry
+    showInquiryAlert('Your inquiry has been sent successfully!', 'success');
+
+    // Clear form
+    inquiryForm.reset();
+  });
+
+  function showInquiryAlert(message, type) {
+    inquiryAlert.innerHTML = `
+      <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    `;
+  }
+
+
+// Form submission logic
+document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const emailInput = document.getElementById('emailInput');
+  const alertPlaceholder = document.getElementById('alertPlaceholder');
+  const email = emailInput.value.trim();
+
+  // Simple email validation
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (!isValidEmail) {
+    showAlert('Please enter a valid email address.', 'danger');
+    return;
+  }
+
+  // Simulate success (you could send data to server here)
+  showAlert('Thank you for subscribing!', 'success');
+  emailInput.value = '';
+});
+
+// Show alert messages
+function showAlert(message, type) {
+  const alertPlaceholder = document.getElementById('alertPlaceholder');
+  alertPlaceholder.innerHTML = `
+    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+      ${message}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  `;
+}
+</script>
+
+
+
+
+</body>
+</html>

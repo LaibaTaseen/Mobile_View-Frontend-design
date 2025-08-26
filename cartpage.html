@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="cartpage.css">
+</head>
+<body style="background-color: #f8f9fa;">
+  <!-- Header -->
+ <nav class="navbar navbar-expand-lg bg-body-tertiary d-none d-lg-flex">
+
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand text-dark d-flex align-items-center gap-2 mb-3" href="#">
+      <i class="fa-solid fa-bag-shopping text-white bg-primary p-1 rounded"></i>
+      <span class="fw-bold fs-5 text-primary">Brand</span>
+    </a>
+
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+      <ul class="navbar-nav d-flex flex-row align-items-center">
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="profile.html">
+            <i class="fa-solid fa-user" style="font-size: 20px;"></i><br />
+            <small>Profile</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="message.html">
+            <i class="fa-solid fa-message" style="font-size: 20px;"></i><br />
+            <small>Messages</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="orders.html">
+            <i class="fa-solid fa-heart" style="font-size: 20px;"></i><br />
+            <small>Orders</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="cartpage.html">
+            <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i><br />
+            <small>Cart</small>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- MOBILE NAVBAR -->
+<nav class="navbar bg-white shadow-sm d-lg-none">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+
+   <!-- Left: Hamburger + Brand together -->
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <i class="fa-solid fa-arrow-left fs-4"></i>
+      </button>
+      <a class="navbar-brand fw-bold d-flex gap-2 m-0" href="#">
+        Shopping Cart
+      </a>
+    </div>
+
+
+    <!-- Right Icons -->
+    <div class="d-flex align-items-center gap-3">
+      <a href="cartpage.html" class="text-dark"><i class="fa-solid fa-cart-shopping fs-5"></i></a>
+      <a href="profile.html" class="text-dark"><i class="fa-solid fa-user fs-5"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- Offcanvas Sidebar Menu -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+  <div class="offcanvas-header " style="height: 120px; background-color:rgb(248, 242, 242)">
+ <div class="d-flex align-items-center gap-2">
+  <i class="fa-regular fa-circle-user fs-2"></i> 
+ 
+    <a href="#" class="text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#signInModal">Sign in</a>|
+    <a href="#" class="text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#registerModal">Register</a>
+
+</div>
+
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-unstyled">
+      <a href="index.html" class="text-dark text-decoration-none"><li class="mb-3"><i class="fa-solid fa-home me-2"></i> Home</li></a>
+      <ul class="list-unstyled">
+
+  <!-- Categories (Parent) -->
+  <li class="mb-3">
+    <a class="text-dark text-decoration-none d-flex align-items-center" 
+       data-bs-toggle="collapse" href="#categoriesMenu" role="button" 
+       aria-expanded="false" aria-controls="categoriesMenu">
+      <i class="fa-solid fa-list me-2"></i> Categories
+      <i class="fa-solid fa-chevron-down ms-auto"></i>
+    </a>
+
+    <!-- Categories List -->
+    <ul class="collapse list-unstyled ps-4 mt-2" id="categoriesMenu">
+      <li class="mb-2">
+        <a href="product-list.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-tv me-2"></i> Electronics
+        </a>
+      </li>
+      <li class="mb-2">
+        <a href="product-list1.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-shirt me-2"></i> Fashion
+        </a>
+      </li>
+      <li class="mb-2">
+        <a href="product-list2.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-couch me-2"></i> Home & Outdoor
+        </a>
+      </li>
+    </ul>
+  </li>
+</ul>
+        <li class="mb-3">
+    <a class="text-dark text-decoration-none d-flex align-items-center" 
+       data-bs-toggle="collapse" href="#favoritesMenu" role="button" 
+       aria-expanded="false" aria-controls="favoritesMenu">
+      <i class="fa-regular fa-heart me-2"></i> Favorites
+      <i class="fa-solid fa-chevron-down ms-auto"></i>
+    </a>
+
+    <ul class="collapse list-unstyled ps-4 mt-2" id="favoritesMenu">
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">⌚ Smart Watch</a></li>
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">💻 Laptop</a></li>
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">📷 Camera</a></li>
+    </ul>
+  </li>
+      <a href="orders.html" class="text-dark text-decoration-none"><li class="mb-3"><i class="fa-solid fa-box me-2"></i> My orders</li></a>
+      <hr>
+      <li class="mb-3"><i class="fa-solid fa-globe me-2"></i> English | USD</li>
+      <a href="message.html" class=" text-dark text-decoration-none d-block"> <li class="mb-3"><i class="fa-solid fa-headset me-2"></i> Contact us</li></a> 
+      <li class="mb-3"><i class="fa-solid fa-building me-2"></i> About</li>
+      <hr>
+      <li style="padding: 5px; ">User agreement</li>
+      <li style="padding: 5px; ">Partnership</li>
+      <li style="padding: 5px; ">Privacy policy</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="signInModalLabel">Sign In</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="signinEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="signinEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="signinPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="signinPassword" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <small class="text-muted">Don't have an account? 
+          <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Register</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerModalLabel">Register</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="registerName" placeholder="Enter your name" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="registerEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="registerPassword" placeholder="Create a password" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <small class="text-muted">Already have an account? 
+          <a href="#" data-bs-toggle="modal" data-bs-target="#signInModal" data-bs-dismiss="modal">Sign In</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+  <hr>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h5 class="mb-4 d-none d-lg-flex">My cart</h5>
+    <div class="row">
+      <!-- Cart Items -->
+      <div class="col-lg-8">
+        <div id="cartItemsContainer">
+          
+        <div class="card mb-3 static-cart-item" data-id="blue-shirt">
+          <div class="card-body d-flex justify-content-between">
+            
+            <img src="Image/cloth/1.jpg" style="height: 100px;" alt="">
+          
+            <div>
+              <h6>T-shirts with multiple colors, for men and lady</h6>
+              <p class="mb-0 text-muted">Size: medium, Color: blue, Material: Plastic<br>Seller: Artel Market</p>
+              <button class="btn btn-outline-danger btn-sm mt-2" onclick="removeStaticItem(this,'blue-shirt')">Remove</button>
+              <button class="btn btn-outline-primary btn-sm mt-2">Save for later</button>
+            </div>
+            <div class="text-end">
+              <p class="fw-bold">$78.99</p>
+              <select class="form-select form-select-sm quantity-select" >
+                <option selected>Qty: 1</option>
+                <option value="2">Qty: 2</option>
+                <option value="2">Qty: 3</option>
+                <option value="2">Qty: 4</option>
+               <option value="2">Qty: 5</option>
+                <option value="2">Qty: 6</option>
+                 <option value="2">Qty: 7</option>
+                  <option value="2">Qty: 8</option>
+                   <option value="2">Qty: 9</option>
+                    <option value="2">Qty: 10</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3 static-cart-item "data-id="Bag">
+          <div class="card-body d-flex justify-content-between">
+            <img src="Image/cloth/5.jpg"style="height: 100px;"  alt="">
+            <div>
+              <h6>T-shirts with multiple colors, for men and lady</h6>
+              <p class="mb-0 text-muted">Size: medium, Color: blue, Material: Plastic<br>Seller: Best factory LLC</p>
+              <button class="btn btn-outline-danger btn-sm mt-2" onclick="removeStaticItem(this,'Bag')">Remove</button>
+              <button class="btn btn-outline-primary btn-sm mt-2">Save for later</button>
+            </div>
+            <div class="text-end">
+              <p class="fw-bold">$39.00</p>
+              <select class="form-select form-select-sm quantity-select">
+                <option selected>Qty: 1</option>
+                <option value="2">Qty: 2</option>
+                <option value="2">Qty: 3</option>
+                <option value="2">Qty: 4</option>
+               <option value="2">Qty: 5</option>
+                <option value="2">Qty: 6</option>
+                 <option value="2">Qty: 7</option>
+                  <option value="2">Qty: 8</option>
+                   <option value="2">Qty: 9</option>
+                    <option value="2">Qty: 10</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3 static-cart-item"data-id="Lamp">
+          <div class="card-body d-flex justify-content-between">
+            <img src="Image/interior/6.jpg"style="height: 100px;"  alt="">
+            <div>
+              <h6>T-shirts with multiple colors, for men and lady</h6>
+              <p class="mb-0 text-muted">Size: medium, Color: blue, Material: Plastic<br>Seller: Artel Market</p>
+              <button class="btn btn-outline-danger btn-sm mt-2" onclick="removeStaticItem(this,'Lamp')">Remove</button>
+              <button class="btn btn-outline-primary btn-sm mt-2">Save for later</button>
+            </div>
+            <div class="text-end">
+              <p class="fw-bold">$170.50</p>
+              <select class="form-select form-select-sm quantity-select" >
+                <option selected>Qty: 1</option>
+                <option value="2">Qty: 2</option>
+                <option value="2">Qty: 3</option>
+                <option value="2">Qty: 4</option>
+                <option value="2">Qty: 5</option>
+                <option value="2">Qty: 6</option>
+                 <option value="2">Qty: 7</option>
+                  <option value="2">Qty: 8</option>
+                   <option value="2">Qty: 9</option>
+                    <option value="2">Qty: 10</option>
+              </select>
+            </div>
+          </div>
+        </div>
+</div>
+        <div class="d-flex justify-content-between mt-3">
+          <a class="btn btn-outline-light bg-primary" href="index.html">&larr; Back to shop</a>
+          <button class="btn btn-outline-secondary text-primary"onclick="clearCart()">Remove all</button>
+        </div>
+
+     <div class="d-flex justify-content-between text-center mt-4 p-2 d-none d-lg-flex">
+  <!-- Secure payment -->
+  <div>
+    <div class="rounded-circle d-flex justify-content-center align-items-center mx-auto mb-2" style="width:50px; height:50px;background-color: #ccc;">
+      <i class="fa-solid fa-lock text-secondary"></i>
+    </div>
+    <strong class="d-block">Secure payment</strong>
+    <small class="text-muted">Have you ever finally just</small>
+  </div>
+
+  <!-- Customer support -->
+  <div>
+    <div class=" rounded-circle d-flex justify-content-center align-items-center mx-auto mb-2" style="width:50px; height:50px;background-color: #ccc;">
+      <i class="fa fa-headset text-secondary"></i>
+    </div>
+    <strong class="d-block">Customer support</strong>
+    <small class="text-muted">Have you ever finally just</small>
+  </div>
+
+  <!-- Free delivery -->
+  <div>
+    <div class=" rounded-circle d-flex justify-content-center align-items-center mx-auto mb-2" style="width:50px; height:50px; background-color: #ccc;">
+      <i class="fa fa-truck text-secondary"></i>
+    </div>
+    <strong class="d-block">Free delivery</strong>
+    <small class="text-muted">Have you ever finally just</small>
+  </div>
+</div>
+
+   </div>   
+
+      <!-- Cart Summary -->
+     <div class="col-lg-4">
+  <div class="card">
+    <div class="card-body">
+      <h6>Have a coupon?</h6>
+      <div class="input-group mb-3">
+        <input type="text" id="couponInput" class="form-control" placeholder="Add coupon">
+        <button class="btn btn-outline-primary" id="apply-btn" onclick="applyCoupon()">Apply</button>
+      </div>
+
+      <ul class="list-unstyled">
+        <li>Subtotal: <span class="float-end text-danger" id="subtotal">$1403.97</span></li>
+        <li>Discount: <span class="float-end text-success" id="discount">- $0.00</span></li>
+        <li>Tax: <span class="float-end text-success" id="tax">+ $14.00</span></li>
+      </ul>
+      <hr>
+      <h5>Total: <span class="float-end" id="total">$1417.97</span></h5>
+      <button class="btn btn-success w-100 mt-2" id="checkoutBtn" onclick="placeOrder()">Checkout</button>
+      <div class="text-center mt-2 d-none d-lg-flex">
+        <img src="Image/tech/Mastercard_logo.webp" alt="Payment Methods" width="50" class="img-fluid">
+        <img src="Image/tech/paypal.webp" alt="Payment Methods" width="50" class="img-fluid">
+        <img src="Image/tech/visa.png" alt="Payment Methods" width="50" class="img-fluid">
+        <img src="Image/tech/applepay.png" alt="Payment Methods" width="50" class="img-fluid">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+    </div>
+</div>
+    <!-- Saved for Later -->
+     <div style="width: 100%; height: 500px; border:1px solid #ccc">
+
+   
+    <h5 class="mt-5">Saved for later</h5>
+    <div id="cartItems" class="row row-cols-2 row-cols-md-4 g-3 d-none d-lg-flex">
+      <div class="col">
+        <div class="card text-center">
+          <img src="Image/tech/2.jpg" class="card-img-top">
+          <div class="card-body">
+            <p class="fw-bold mb-0 price">$99.50</p>
+            <p class="small">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="btn btn-outline-primary btn-sm"onclick="moveToCart(this)"><i class="fa-solid fa-cart-shopping"></i>&nbsp; Move to cart</button>
+          </div>
+        </div>
+      </div>
+
+       <div class="col">
+        <div class="card text-center">
+          <img src="Image/tech/4.jpg" class="card-img-top">
+          <div class="card-body">
+            <p  class=" fw-bold mb-0  price">$99.50</p>
+            <p class="small">GoPro HERO8 4K Action Camera - Black</p>
+            <button class="btn btn-outline-primary btn-sm"onclick="moveToCart(this)"><i class="fa-solid fa-cart-shopping"></i>&nbsp; Move to cart</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="col">
+        <div class="card text-center">
+          <img src="Image/tech/8.jpg" class="card-img-top">
+          <div class="card-body">
+            <p class="fw-bold mb-0  price">$99.50</p>
+            <p class="small">GoPro HERO9 4K Action Camera - Black</p>
+            <button class="btn btn-outline-primary btn-sm"onclick="moveToCart(this)"><i class="fa-solid fa-cart-shopping"></i>&nbsp; Move to cart</button>
+          </div>
+        </div>
+      </div>
+     <div class="col saved-item" data-title="GoPro HERO6 4K Action Camera - Black">
+  <div class="card text-center">
+    <img src="Image/tech/7.jpg" class="card-img-top">
+    <div class="card-body">
+      <p  class="fw-bold mb-0  price">$99.50</p>
+      <p class="small">Laptop  - Black</p>
+      <button class="btn btn-outline-primary btn-sm" onclick="moveToCart(this)">
+        <i class="fa-solid fa-cart-shopping"></i>&nbsp; Move to cart
+      </button>
+    </div>
+  </div>
+</div>
+
+      <!-- Repeat 3 more cards similarly -->
+    </div>
+    <!-- Mobile List -->
+  <div class="d-md-none">
+    <!-- Item 1 -->
+    <div class="d-flex align-items-center border rounded p-3 mb-3">
+      <img src="Image/tech/2.jpg" class="img-fluid rounded me-3" 
+           style="width:100px; height:100px; object-fit:cover;" alt="Product">
+      <div class="flex-grow-1">
+        <h6 class="fw-semibold mb-1">GoPro HERO6 4K Action Camera - Black</h6>
+        <span class="fw-bold text-primary d-block mb-2">$99.50</span>
+        <button class="btn btn-outline-primary btn-sm" onclick="moveToCart(this)">
+
+          <i class="fa-solid fa-cart-shopping"></i> Move to cart
+        </button>
+        <button class="btn btn-outline-danger btn-sm " onclick="removeStaticItem1(this)">Remove</button>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="d-flex align-items-center border rounded p-3 mb-3">
+      <img src="Image/tech/4.jpg" class="img-fluid rounded me-3" 
+           style="width:100px; height:100px; object-fit:cover;" alt="Product">
+      <div class="flex-grow-1">
+        <h6 class="fw-semibold mb-1">GoPro HERO8 4K Action Camera - Black</h6>
+        <span class="fw-bold text-primary d-block mb-2">$99.50</span>
+        <button class="btn btn-outline-primary btn-sm" onclick="moveToCart(this)">
+          <i class="fa-solid fa-cart-shopping"></i> Move to cart
+        </button>
+        <button class="btn btn-outline-danger btn-sm " onclick="removeStaticItem1(this)">Remove</button>
+      </div>
+    </div>
+      <div class="d-flex align-items-center border rounded p-3 mb-3">
+      <img src="Image/tech/7.jpg" class="img-fluid rounded me-3" 
+           style="width:100px; height:100px; object-fit:cover;" alt="Product">
+      <div class="flex-grow-1">
+        <h6 class="fw-semibold mb-1">GoPro HERO8 4K Action Camera - Black</h6>
+        <span class="fw-bold text-primary d-block mb-2">$99.50</span>
+        <button class="btn btn-outline-primary btn-sm" onclick="moveToCart(this)">
+          <i class="fa-solid fa-cart-shopping"></i> Move to cart
+        </button>
+        <button class="btn btn-outline-danger btn-sm " onclick="removeStaticItem1(this)">Remove</button>
+      </div>
+    </div>
+     <div class="d-flex align-items-center border rounded p-3 mb-3">
+      <img src="Image/tech/8.jpg" class="img-fluid rounded me-3" 
+           style="width:100px; height:100px; object-fit:cover;" alt="Product">
+      <div class="flex-grow-1">
+        <h6 class="fw-semibold mb-1">GoPro HERO8 4K Action Camera - Black</h6>
+        <span class="fw-bold text-primary d-block mb-2">$99.50</span>
+        <button class="btn btn-outline-primary btn-sm" onclick="moveToCart(this)">
+          <i class="fa-solid fa-cart-shopping"></i> Move to cart
+        </button>
+        <button class="btn btn-outline-danger btn-sm " onclick="removeStaticItem1(this)">Remove</button>
+      </div>
+    </div>
+    
+
+
+      </div>
+
+   
+  <!-- Discount Banner -->
+ <div class="alert alert-primary bg-primary text-light mt-5 d-flex justify-content-between align-items-center" style="height: 90px;">
+  <div>
+    <strong>Super discount on more than 100 USD</strong><br>
+    <span style="color: #ccc;">Have you ever finally just write dummy info</span>
+  </div>
+  <a href="index.html" class="btn btn-warning text-light">Shop Now</a>
+
+</div>
+
+  <!-- Footer -->
+<footer class="bg-light text-secondary pt-5">
+  <div class="container">
+    <div class="row gx-4 gy-5">
+      
+      <!-- Brand & Social -->
+      <div class="col-md-2">
+        <a class="navbar-brand text-dark d-flex align-items-center gap-2 mb-3" href="#">
+          <i class="fa-solid fa-bag-shopping text-white bg-primary p-1 rounded"></i>
+          <span class="fw-bold fs-5 text-primary" >Brand</span>
+        </a>
+        <p class="small mb-3">Best information about the company gives here but now.</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+ <!-- About -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">About</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">About us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Find Store</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Categories</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Partnership -->
+
+        <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">Partnership</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">About us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Find Store</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Categories</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Information -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">Information</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Help Center</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Money Refund</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">shipping</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- For Users -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">For Users</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Login</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">register</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Settings</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">My Orders</a></li>
+        </ul>
+      </div>
+      <!-- Get the App -->
+<!-- Get the App (Adjusted to col-md-3 to fit the row properly) -->
+<div class="col-12 col-md-2">
+  <h6 class="text-uppercase fw-bold mb-3">Get App</h6>
+  <div class="d-flex flex-column gap-2">
+    <!-- App Store -->
+    <a href="#" class="d-flex align-items-center bg-dark text-white rounded-2 p-2 text-decoration-none">
+      <i class="fa-brands fa-apple fs-4 me-2"></i>
+      <div>
+        <small class="d-block lh-1">Download on the</small>
+        <strong class="lh-1">App Store</strong>
+      </div>
+    </a>
+
+    <!-- Google Play -->
+    <a href="#" class="d-flex align-items-center bg-dark text-white rounded-2 p-2 text-decoration-none">
+      <i class="fa-brands fa-google-play fs-4 me-2"></i>
+      <div>
+        <small class="d-block lh-1">Get it on</small>
+        <strong class="lh-1">Google Play</strong>
+      </div>
+    </a>
+  </div>
+</div>
+
+      
+    </div>
+
+    <hr class="mt-5 border-secondary" />
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small pb-3">
+      <p class="mb-2 mb-md-0">© 2025 Ecommerce</p>
+      <div class="d-flex gap-4">
+             <div class="dropdown me-2">
+  <button class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2 px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    English
+    <img src="flags/Property 1=US.png" alt="Flag" width="20" height="14">
+    
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end p-2" style="min-width: 180px;">
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=AE.png" width="20" height="14" alt="">UAE</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=AU.png" width="20" height="14" alt="">Australia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=CN.png" width="20" height="14" alt="">China</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=DE.png" width="20" height="14" alt="">Germany</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=DK.png" width="20" height="14" alt="">Denmark</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=FR.png" width="20" height="14" alt="">France</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=RU.png" width="20" height="14" alt="">Russia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2" href="#"><img src="flags/Property 1=US.png" width="20" height="14" alt="">United States</a></li>
+    <li>
+      <hr class="dropdown-divider">
+    </li>
+    <li><a class="dropdown-item" href="#">More countries...</a></li>
+  </ul>
+</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+
+
+function moveToCart(button) {
+  const card = button.closest('.card');
+  const image = card.querySelector('img').getAttribute('src');
+  const title = card.querySelector('.small').textContent.trim();
+  const priceText = card.querySelector('.price').textContent.trim();
+  const price = parseFloat(priceText.replace('$','/[^0-9.]/g', ''));
+
+  const product = {
+    image,
+    title,
+    price,
+    quantity: 1
+  };
+
+  // Get cart from localStorage or empty array
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Check if item already exists in cart
+  const existingIndex = cart.findIndex(item => item.title === title);
+  if (existingIndex !== -1) {
+    cart[existingIndex].quantity += 1;
+  } else {
+    cart.push(product);
+  }
+
+  // Save updated cart to localStorage
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // Now update the cart section on the same page
+  renderCart()
+}
+
+function renderCart() {
+  const cartItemsContainer = document.getElementById("cartItems");
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+  cartItemsContainer.innerHTML = ""; // clear previous
+
+  cart.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "col";
+    div.innerHTML = `
+      <div class="card text-center">
+        <img src="${item.image}" class="card-img-top" style="height:200px; object-fit:cover;">
+        <div class="card-body">
+          <p class="fw-bold mb-0">$${item.price.toFixed(2)}</p>
+          <p class="small">${item.title}</p>
+          <p class="small">Quantity: ${item.quantity}</p>
+        </div>
+      </div>
+    `;
+    cartItemsContainer.appendChild(div);
+  });
+}
+
+
+function removeStaticItem(button, id) {
+  const card = button.closest(".static-cart-item");
+  if (card) {
+    card.remove();
+
+    // Save removed static item ID in localStorage
+    let removedStatic = JSON.parse(localStorage.getItem("removedStaticItems")) || [];
+    if (!removedStatic.includes(id)) {
+      removedStatic.push(id);
+      localStorage.setItem("removedStaticItems", JSON.stringify(removedStatic));
+    }
+  }
+}
+window.addEventListener("DOMContentLoaded", () => {
+  let removedStatic = JSON.parse(localStorage.getItem("removedStaticItems")) || [];
+
+  removedStatic.forEach(id => {
+    const item = document.querySelector(`.static-cart-item[data-id="${id}"]`);
+    if (item) item.remove();
+  });
+
+  // Then load dynamic cart items here as usual...
+});
+
+
+  const cartItemsContainer = document.getElementById("cartItemsContainer");
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Step 1: Attach logic to your static items
+  function attachEvents() {
+    document.querySelectorAll(".remove-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const title = btn.getAttribute("data-title");
+        cart = cart.filter((item) => item.title !== title);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        btn.closest(".card").remove();
+      };
+    });
+
+    document.querySelectorAll(".quantity-select").forEach((select) => {
+      select.onchange = () => {
+        const title = select.getAttribute("data-title");
+        const item = cart.find((i) => i.title === title);
+        if (item) {
+          item.quantity = parseInt(select.value);
+          localStorage.setItem("cart", JSON.stringify(cart));
+        }
+      };
+    });
+  }
+
+  // Step 2: Render new cart items from localStorage
+  function renderDynamicCartItems() {
+    const existingTitles = [...document.querySelectorAll(".card-title")].map(
+      el => el.textContent.trim()
+    );
+
+    cart.forEach(product => {
+      if (existingTitles.includes(product.title)) return; // Skip if already shown
+
+      const card = document.createElement("div");
+      card.className = "card mb-3";
+      card.innerHTML = `
+        <div class="card-body d-flex justify-content-between">
+          <img src="${product.image}" style="height: 100px;">
+          <div>
+            <h6 class="card-title">${product.title}</h6>
+              <p class="mb-0 text-muted">Size: medium, Color: blue, Material: Plastic<br>Seller: Artel Market</p>
+           
+            <button class="btn btn-outline-danger btn-sm mt-2 remove-btn" data-title="${product.title}">Remove</button>
+          </div>
+          <div class="text-end">
+            <p class="fw-bold">$${(product.price * product.quantity).toFixed(2)}</p>
+            <select class="form-select form-select-sm quantity-select" data-title="${product.title}">
+              ${[...Array(10)].map(
+                (_, i) =>
+                  `<option value="${i + 1}" ${product.quantity === i + 1 ? "selected" : ""}>Qty: ${i + 1}</option>`
+              ).join("")}
+            </select>
+          </div>
+        </div>
+      `;
+      cartItemsContainer.appendChild(card);
+    });
+
+    attachEvents();
+  }
+
+  // Step 3: Remove all button logic
+  const removeAllBtn = document.querySelector(".btn-outline-secondary");
+  if (removeAllBtn) {
+    removeAllBtn.addEventListener("click", () => {
+      if (confirm("Remove all items from cart?")) {
+        localStorage.removeItem("cart");
+        cart = [];
+        cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+      }
+    });
+  }
+
+  // Start
+  attachEvents();            // For existing HTML items
+  renderDynamicCartItems();  // For new items from localStorage
+
+
+  const validCoupons = {
+  SAVE10: 10,
+  SAVE50: 50,
+  SAVE60: 60,
+};
+
+function applyCoupon() {
+  const couponCode = document.getElementById("couponInput").value.trim().toUpperCase();
+  const subtotal = getCartTotal();
+  let discount = validCoupons[couponCode] || 0;
+
+  if (discount > 0) {
+    alert(`Coupon "${couponCode}" applied. You saved $${discount}!`);
+  } else {
+    alert("Invalid coupon code.");
+  }
+
+  updateSummary(discount);
+}
+
+function getCartTotal() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let subtotal = 0;
+
+  // Calculate subtotal based on cart
+  cart.forEach(item => {
+    subtotal += item.price * (item.quantity || 1);
+  });
+
+  return subtotal;
+}
+
+
+function updateSummary(discount = 0) {
+  const subtotal = getCartTotal();
+  
+  // Tax = 10% of (subtotal - discount)
+  const tax = Math.round((subtotal - discount) * 0.1);
+  
+  // Total = subtotal - discount + tax
+  const total = subtotal - discount + tax;
+
+  // Update UI
+  document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById('discount').textContent = `- $${discount.toFixed(2)}`;
+  document.getElementById('tax').textContent = `+ $${tax.toFixed(2)}`;
+  document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+}
+
+// Run when page loads
+window.addEventListener('DOMContentLoaded', updateSummary);
+
+// Apply coupon button
+document.getElementById('apply-btn').addEventListener('click', function (e) {
+  e.preventDefault();
+  applyCoupon();
+});
+
+// checkout buuton
+    function placeOrder() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+   
+    if (cart.length === 0) {
+      alert("Your cart is empty.");
+      return;
+    }
+
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+    const newOrder = {
+      id: Date.now(),
+      items: cart,
+      status: "In Transit",
+      date: new Date().toDateString()
+    };
+
+    orders.push(newOrder);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    localStorage.removeItem('cart');
+
+    alert("Order placed successfully!");
+    window.location.href = 'orders.html';
+  }
+
+
+  // saved for later (remove)
+  function removeStaticItem1(button) {
+  // Find the parent container of the clicked button
+  let item = button.closest('.d-flex');
+  
+  if(item){
+    item.remove(); // remove the item from DOM
+  }
+}
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+  
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+ document.getElementById("searchForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const query = document.getElementById("searchInput").value.trim();
+  const category = document.getElementById("selectedCategory").value;
+  if (query !== "") {
+    // 👇 Redirect to search.html with query & category in URL
+    window.location.href = `search.html?query=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}`;
+  } else {
+    alert("Please enter a search term.");
+  }
+});
+
+
+// Wait for the DOM to load
+document.addEventListener("DOMContentLoaded", function () {
+  const categoryOptions = document.querySelectorAll(".category-option");
+
+  categoryOptions.forEach(option => {
+    option.addEventListener("click", function (e) {
+      e.preventDefault(); // prevent page jump
+      const selectedText = this.textContent.trim();
+
+      // Update all dropdown buttons
+      document.querySelectorAll("#categoryDropdown").forEach(btn => {
+        btn.textContent = selectedText;
+      });
+
+      // Update all hidden inputs
+      document.querySelectorAll("#selectedCategory").forEach(input => {
+        input.value = selectedText;
+      });
+    });
+  });
+});

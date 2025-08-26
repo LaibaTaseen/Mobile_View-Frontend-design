@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search Results</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+</head>
+<body>
+  <div class="container py-4">
+    <h2 class="mb-4">Search Results</h2>
+    <p id="searchSummary" class="text-muted"></p>
+
+    <!-- Alert -->
+    <div id="alertBox" class="alert alert-success d-none" role="alert"></div>
+
+    <!-- Results Grid -->
+    <div class="row" id="resultsContainer">
+      <!-- Cards will be inserted here by JavaScript -->
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("query") || "";
+    const category = params.get("category") || "All Category";
+
+    document.getElementById("searchSummary").textContent = `Results for "${query}" in "${category}"`;
+
+    const sampleProducts = [
+      { title: "iPhone 14 Pro Max", category: "Electronics", price: 1299, image: "image/tech/1.jpg" },
+      { title: "Wireless Headphones", category: "Electronics", price: 199, image: "image/tech/9.jpg" },
+      { title: "Smart Watch", category: "Electronics", price: 299, image: "image/tech/8.jpg" },
+      { title: "Laptop", category: "Electronics", price: 999, image: "image/tech/7.jpg" },
+      { title: "Camera", category: "Electronics", price: 499, image: "image/tech/6.jpg" },
+      { title: "Gaming Set", category: "Electronics", price: 599, image: "image/tech/5.jpg" },
+      { title: "Tablet", category: "Electronics", price: 349, image: "image/tech/2.jpg" },
+      { title: "Redmi", category: "Electronics", price: 299, image: "image/tech/3.jpg" },
+
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/1.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/2.jpg" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/8.jpg" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/9.jpg" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/10.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/11.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/12.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/13.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/14.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/15.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/16.jpg" },
+      { title: "T-shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/17.jpg" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/11.webp" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/12.webp" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/13.webp" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/14.webp" },
+      { title: "open shirt", category: "Clothes and Wear", price: 1299, image: "image/cloth/15.webp" },
+      
+
+      { title: "Jacket", category: "Clothes and Wear", price: 1299, image: "image/cloth/3.jpg" },
+
+      { title: "Jeans", category: "Clothes and Wear", price: 1299, image: "image/cloth/4.jpg" },
+
+      { title: "Bag", category: "Clothes and Wear", price: 1299, image: "image/cloth/5.jpg" },
+
+      { title: "Wallet", category: "Clothes and Wear", price: 1299, image: "image/cloth/6.jpg" },
+
+      { title: "Casual men's", category: "Clothes and Wear", price: 1299, image: "image/cloth/7.jpg" },
+
+
+      { title: "Sofa chair", category: "Home Interiors", price: 1299, image: "image/interior/1.jipg" },
+      { title: "Soft chair", category: "Home Interiors", price: 199, image: "image/interior/2.jpg" },
+      { title: "Decorative Kitchen Pot", category: "Home Interiors", price: 299, image: "image/interior/3.jpg" },
+      { title: "Decoration piece", category: "Home Interiors", price: 999, image: "image/interior/4.jpg" },
+      { title: "Lamp", category: "Home Interiors", price: 499, image: "image/interior/6.jpg" },
+      { title: "Kitchen dishes", category: "Home Interiors", price: 599, image: "image/interior/5.jpg" },
+      { title: "Home Appliance", category: "Home Interiors", price: 599, image: "image/interior/7.jpg" },
+      { title: "Coffee maker", category: "Home Interiors", price: 349, image: "image/interior/8.jpg" },
+      { title: "Kitchen mixer", category: "Home Interiors", price: 299, image: "image/interior/9.jpg" },
+      { title: "Washing machine", category: "Home Interiors", price: 299, image: "image/interior/10.jpg" },
+      { title: "Blenders", category: "Home Interiors", price: 299, image: "image/interior/11.jpg" },
+      { title: "Blenders", category: "Home Interiors", price: 299, image: "image/interior/11.webp" },
+      
+
+
+      { title: "iPhone 14 Pro Max", category: "Mobile Accessories", price: 12996, image: "image/tech/1.jpg" },
+      { title: "Canon Camera EOS 2000, Black 10x zoom", category: "Mobile Accessories", price: 1299, image: "image/tech/3.jpg" }, 
+       { title: "SamSung tablet ", category: "Mobile Accessories", price: 12996, image: "image/tech/2.jpg" }, 
+      { title: "iPhone 14 Pro Max", category: "Mobile Accessories", price: 12996, image: "image/tech/4.jpg" },
+      { title: "iPhone 14 Pro Max", category: "Modern Tech", price: 12996, image: "image/tech/1.jpg" },
+      { title: "Canon Camera EOS 2000, Black 10x zoom", category: "Modern Tech", price: 1299, image: "image/tech/3.jpg" }, 
+      { title: "SamSung tablet ", category: "Modern Tech", price: 12996, image: "image/tech/2.jpg" }, 
+      { title: "iPhone 14 Pro Max", category: "Modern Tech", price: 12996, image: "image/tech/4.jpg" },
+      { title: "Wireless Headphones", category: "Modern Tech", price: 199, image: "image/tech/9.jpg" },
+      { title: "Smart Watch", category: "Modern Tech", price: 299, image: "image/tech/8.jpg" },
+      { title: "Laptop", category: "Modern Tech", price: 999, image: "image/tech/7.jpg" },
+      { title: "Camera", category: "Modern Tech", price: 499, image: "image/tech/6.jpg" },
+      { title: "Gaming Set", category: "Modern Tech", price: 599, image: "image/tech/5.jpg" },
+       { title: "Guitar", category: "Modern Tech", price: 599, image: "image/tech/12.jpg" },
+        { title: "Electric Kettle", category: "Modern Tech", price: 599, image: "image/tech/10.jpg" },
+    ];
+
+    const filtered = sampleProducts.filter(p =>
+      p.title.toLowerCase().includes(query.toLowerCase()) &&
+      (category === "All Category" || p.category === category)
+    );
+
+    const resultsContainer = document.getElementById("resultsContainer");
+
+    function showAlert(message) {
+      const alertBox = document.getElementById("alertBox");
+      alertBox.textContent = message;
+      alertBox.classList.remove("d-none");
+      setTimeout(() => alertBox.classList.add("d-none"), 2000);
+    }
+
+  function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || []; // step 1: get existing cart
+  const existing = cart.find(item => item.title === product.title); // check if already added
+
+  if (existing) {
+    existing.quantity += 1; // if already in cart, increase quantity
+  } else {
+    cart.push({ ...product, quantity: 1 }); // if not, add new product
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart)); // step 2: save back to localStorage
+   showAlert(`${product.title} added to cart`);
+}
+
+    
+
+    if (filtered.length === 0) {
+      resultsContainer.innerHTML = `<p class="text-danger">No products found.</p>`;
+    } else {
+      filtered.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "col-md-4 mb-4";
+        card.innerHTML = `
+          <div class="card h-100 shadow">
+            <img src="${product.image}" class="card-img-top" alt="${product.title}" />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${product.title}</h5>
+              <p class="card-text">Price: $${product.price}</p>
+              <button class="btn btn-success mt-auto add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        const button = card.querySelector(".add-to-cart");
+        button.addEventListener("click", () => addToCart(product));
+        resultsContainer.appendChild(card);
+      });
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

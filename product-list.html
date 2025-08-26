@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecommerce Website</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="product-list.css">
+ 
+  <body>
+
+ <nav class="navbar navbar-expand-lg bg-body-tertiary d-none d-lg-flex">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand text-dark d-flex align-items-center gap-2 mb-3" href="#">
+          <i class="fa-solid fa-bag-shopping text-white bg-primary p-1 rounded"></i>
+          <span class="fw-bold fs-5 text-primary" >Brand</span>
+        </a>
+
+    <!-- Toggler for mobile view -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- Left side: Search + Category -->
+      <!-- Include Bootstrap 5.3 CSS & Font Awesome already included -->
+<!-- Enhanced Category + Search -->
+<!-- Inside your existing form (no structural changes made) -->
+<form class="d-flex me-auto" role="search" id="desktopSearchForm">
+  <input class="form-control me-2" type="search" id="desktopSearchInput" placeholder="Search" aria-label="Search" />
+
+  <!-- Category Dropdown -->
+  <div class="dropdown me-2">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="desktopCategoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      All Category
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item category-option" href="#">Mobile Accessories</a></li>
+      <li><a class="dropdown-item category-option" href="#">Electronics</a></li>
+      <li><a class="dropdown-item category-option" href="#">Modern Tech</a></li>
+      <li><a class="dropdown-item category-option" href="#">Clothes and Wear</a></li>
+      <li><a class="dropdown-item category-option" href="#">Home Interiors</a></li>
+      <li><a class="dropdown-item category-option" href="#">Machinery Tools</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item category-option" href="#">Something Else Here</a></li>
+    </ul>
+  </div>
+
+  <input type="hidden" name="category" id="desktopSelectedCategory" value="All Category" />
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+
+
+      <!-- Right side: Icons -->
+      <ul class="navbar-nav d-flex flex-row justify-content-end align-items-center">
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="profile.html">
+            <i class="fa-solid fa-user" style="font-size: 20px;"></i><br />
+            <small>Profile</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="message.html">
+            <i class="fa-solid fa-message" style="font-size: 20px;"></i><br />
+            <small>Messages</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="order.html">
+            <i class="fa-solid fa-heart" style="font-size: 20px;"></i><br />
+            <small>Orders</small>
+          </a>
+        </li>
+        <li class="nav-item text-center mx-2">
+          <a class="nav-link text-secondary" href="cartpage.html">
+            <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i><br />
+            <small>Cart</small>
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+<!-- MOBILE NAVBAR -->
+<nav class="navbar bg-white shadow-sm d-lg-none">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+
+   <!-- Left: Hamburger + Brand together -->
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <i class="fa-solid fa-arrow-left fs-4"></i>
+      </button>
+      <a class="navbar-brand fw-bold d-flex gap-2 m-0" href="#">
+        Mobile Accessory
+      </a>
+    </div>
+
+
+    <!-- Right Icons -->
+    <div class="d-flex align-items-center gap-3">
+      <a href="cartpage.html" class="text-dark"><i class="fa-solid fa-cart-shopping fs-5"></i></a>
+      <a href="profile.html" class="text-dark"><i class="fa-solid fa-user fs-5"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- Offcanvas Sidebar Menu -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+  <div class="offcanvas-header " style="height: 120px; background-color:rgb(248, 242, 242)">
+ <div class="d-flex align-items-center gap-2">
+  <i class="fa-regular fa-circle-user fs-2"></i> 
+ 
+    <a href="#" class="text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#signInModal">Sign in</a>|
+    <a href="#" class="text-dark text-decoration-none" data-bs-toggle="modal" data-bs-target="#registerModal">Register</a>
+
+</div>
+
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-unstyled">
+      <a href="index.html" class="text-dark text-decoration-none"><li class="mb-3"><i class="fa-solid fa-home me-2"></i> Home</li></a>
+      <ul class="list-unstyled">
+
+  <!-- Categories (Parent) -->
+  <li class="mb-3">
+    <a class="text-dark text-decoration-none d-flex align-items-center" 
+       data-bs-toggle="collapse" href="#categoriesMenu" role="button" 
+       aria-expanded="false" aria-controls="categoriesMenu">
+      <i class="fa-solid fa-list me-2"></i> Categories
+      <i class="fa-solid fa-chevron-down ms-auto"></i>
+    </a>
+
+    <!-- Categories List -->
+    <ul class="collapse list-unstyled ps-4 mt-2" id="categoriesMenu">
+      <li class="mb-2">
+        <a href="product-list.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-tv me-2"></i> Electronics
+        </a>
+      </li>
+      <li class="mb-2">
+        <a href="product-list1.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-shirt me-2"></i> Fashion
+        </a>
+      </li>
+      <li class="mb-2">
+        <a href="product-list2.html" class="text-dark text-decoration-none d-block">
+          <i class="fa-solid fa-couch me-2"></i> Home & Outdoor
+        </a>
+      </li>
+    </ul>
+  </li>
+</ul>
+        <li class="mb-3">
+    <a class="text-dark text-decoration-none d-flex align-items-center" 
+       data-bs-toggle="collapse" href="#favoritesMenu" role="button" 
+       aria-expanded="false" aria-controls="favoritesMenu">
+      <i class="fa-regular fa-heart me-2"></i> Favorites
+      <i class="fa-solid fa-chevron-down ms-auto"></i>
+    </a>
+
+    <ul class="collapse list-unstyled ps-4 mt-2" id="favoritesMenu">
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">⌚ Smart Watch</a></li>
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">💻 Laptop</a></li>
+      <li><a href="product-grid.html" class="text-dark text-decoration-none d-block">📷 Camera</a></li>
+    </ul>
+  </li>
+      <a href="orders.html" class="text-dark text-decoration-none"><li class="mb-3"><i class="fa-solid fa-box me-2"></i> My orders</li></a>
+      <hr>
+      <li class="mb-3"><i class="fa-solid fa-globe me-2"></i> English | USD</li>
+      <a href="message.html" class=" text-dark text-decoration-none d-block"> <li class="mb-3"><i class="fa-solid fa-headset me-2"></i> Contact us</li></a> 
+      <li class="mb-3"><i class="fa-solid fa-building me-2"></i> About</li>
+      <hr>
+      <li style="padding: 5px; ">User agreement</li>
+      <li style="padding: 5px; ">Partnership</li>
+      <li style="padding: 5px; ">Privacy policy</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="signInModalLabel">Sign In</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="signinEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="signinEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="signinPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="signinPassword" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <small class="text-muted">Don't have an account? 
+          <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Register</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerModalLabel">Register</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="registerName" placeholder="Enter your name" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="registerEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="registerPassword" placeholder="Create a password" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <small class="text-muted">Already have an account? 
+          <a href="#" data-bs-toggle="modal" data-bs-target="#signInModal" data-bs-dismiss="modal">Sign In</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Main Navbar -->
+ <nav class="navbar navbar-light bg-tertiary border-top border-bottom d-none d-lg-flex">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap py-2">
+
+    <!-- Left side menu -->
+    <div class="d-flex align-items-center flex-wrap gap-3">
+      <a class="nav-link d-flex align-items-center gap-2 fw-semibold" href="#">
+        <i class="fa-solid fa-bars"></i>
+        All category
+      </a>
+      <a class="nav-link" href="offers.html">Hot offers</a>
+      <a class="nav-link" href="giftboxes.html">Gift boxes</a>
+      <a class="nav-link" href="projects.html">Projects</a>
+      <a class="nav-link" href="menuitem.html">Menu item</a>
+      <div class="dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="helpDropdown" role="button" data-bs-toggle="dropdown">
+          <i class=" nav-link "></i> Help
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="helpDropdown">
+          <li><a class="dropdown-item" href="#">Customer Service</a></li>
+          <li><a class="dropdown-item" href="#">FAQs</a></li>
+          <li><a class="dropdown-item" href="#">Live Chat</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right side: Ship to dropdown -->
+<div class="dropdown me-2">
+  <button id="flagdropdown" class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2 px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span id="countryName">Ship to</span>
+    <img id="flagImage" src="flags/Property 1=US.png" alt="US Flag" width="20" height="14">
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end p-2" id="flagMenu" style="min-width: 180px;">
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AE.png" width="20" height="14" alt="">UAE</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AU.png" width="20" height="14" alt="">Australia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=CN.png" width="20" height="14" alt="">China</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DE.png" width="20" height="14" alt="">Germany</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DK.png" width="20" height="14" alt="">Denmark</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=FR.png" width="20" height="14" alt="">France</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=RU.png" width="20" height="14" alt="">Russia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=US.png" width="20" height="14" alt="">United States</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="#">More countries...</a></li>
+  </ul>
+</div>
+
+
+  </div>
+</nav>
+<!-- Search Bar -->
+<div class="container my-3 d-md-none">
+  <form class="d-flex me-auto" role="search" id="mobileSearchForm">
+  <input class="form-control me-2" type="search" id="mobileSearchInput" placeholder="Search" aria-label="Search" />
+
+  <div class="dropdown me-2">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="mobileCategoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      All Category
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item category-option" href="#">Mobile Accessories</a></li>
+      <li><a class="dropdown-item category-option" href="#">Electronics</a></li>
+      <li><a class="dropdown-item category-option" href="#">Modern Tech</a></li>
+      <li><a class="dropdown-item category-option" href="#">Clothes and Wear</a></li>
+      <li><a class="dropdown-item category-option" href="#">Home Interiors</a></li>
+      <li><a class="dropdown-item category-option" href="#">Machinery Tools</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item category-option" href="#">Something Else Here</a></li>
+    </ul>
+  </div>
+
+  <input type="hidden" name="category" id="mobileSelectedCategory" value="All Category" />
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+</div>
+
+<!-- Tabs -->
+<div class="container d-md-none mb-2">
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-outline-primary btn-sm">Tablets</button>
+    <button class="btn btn-outline-primary btn-sm">Phones</button>
+    <button class="btn btn-outline-primary btn-sm">Ipads</button>
+    <button class="btn btn-outline-primary btn-sm">Ipod</button>
+  </div>
+</div>
+
+<!-- Sort & Filter -->
+<div class="container sort-filter d-md-none">
+  <button class="btn btn-light btn-sm">Sort: Newest</button>
+  <button class="btn btn-light btn-sm">Filter (3)</button>
+     <div class="btn-group" role="group">
+        <a href="product-grid.html"><button type="button" class="btn btn-outline-dark" title="Grid View">
+          <i class="fa-solid fa-grip"></i>
+        </button>
+        </a>
+        <a href="product-list.html"><button type="button" class="btn btn-outline-dark" title="List View">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        </a>
+      </div>
+</div>
+
+<!-- Tags -->
+<div class="container d-md-none">
+  <div class="tags">
+    <span class="badge">Huawei</span>
+    <span class="badge">Apple</span>
+    <span class="badge">64GB</span>
+  </div>
+</div>
+
+
+
+<div class="container-fluid mt-4 d-none d-lg-flex">
+  <div class="row ">
+    <!-- Sidebar -->
+    <div class="col-md-3 sidebar p-4">
+      <div class="mb-4">
+    <h6 class="d-flex justify-content-between align-items-center">
+      <span>Category</span>
+      <button class="btn btn-sm" data-bs-toggle="collapse" data-bs-target="#categoryCollapse">
+        <i class="fa fa-chevron-down"></i>
+      </button>
+    </h6>
+    <div class="collapse show" id="categoryCollapse">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="cat1">
+        <label class="form-check-label" for="cat1">Mobile accessory</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="cat2">
+        <label class="form-check-label" for="cat2">Electronics</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="cat3">
+        <label class="form-check-label" for="cat2">Smartphones</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="cat4">
+        <label class="form-check-label" for="cat2">Modern Tech </label>
+      </div>
+      <!-- More options -->
+      <a href="#" class="small">See all</a>
+    </div>
+  </div>
+  <hr>
+  <!-- Brands Filter-->
+      <div class="mb-4">
+    <h6 class="d-flex justify-content-between align-items-center">
+      <span>Brands</span>
+      <button class="btn btn-sm" data-bs-toggle="collapse" data-bs-target="#brandCollapse">
+        <i class="fa fa-chevron-down"></i>
+      </button>
+    </h6>
+    <div class="collapse show" id="brandCollapse">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="brand1">
+        <label class="form-check-label" for="brand1">Samsung</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="brand2">
+        <label class="form-check-label" for="brand2">Apple</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="brand2">
+        <label class="form-check-label" for="brand2">Huawei</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="brand2">
+        <label class="form-check-label" for="brand2">Pocco</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="brand2">
+        <label class="form-check-label" for="brand2">Lenovo</label>
+      </div>
+      
+
+      <!-- More options -->
+      <a href="#" class="small">See all</a>
+    </div>
+  </div>
+
+  <hr>
+     <!-- FEATURE FILTER -->
+  <div class="mb-4">
+    <h6 class="d-flex justify-content-between align-items-center">
+      <span>Features</span>
+      <button class="btn btn-sm" data-bs-toggle="collapse" data-bs-target="#featureCollapse">
+        <i class="fa fa-chevron-down"></i>
+      </button>
+    </h6>
+    <div class="collapse show" id="featureCollapse">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="feature1">
+        <label class="form-check-label" for="feature1">Metallic</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="feature2">
+        <label class="form-check-label" for="feature2">Plastic cover</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="feature2">
+        <label class="form-check-label" for="feature2">8GB RAM</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="feature2">
+        <label class="form-check-label" for="feature2">Super Power</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="feature2">
+        <label class="form-check-label" for="feature2">Large Memory</label>
+      </div>
+      <!-- More options -->
+      <a href="#" class="small">See all</a>
+    </div>
+  </div>
+
+<hr>
+
+      <!-- PRICE RANGE -->
+ <div class="mb-4">
+  <h6 class="d-flex justify-content-between align-items-center">
+    <span>Price Range</span>
+    <button class="btn btn-sm p-0" data-bs-toggle="collapse" data-bs-target="#priceCollapse" aria-expanded="true">
+      <i class="fa fa-chevron-down"></i>
+    </button>
+  </h6>
+  <div class="collapse show" id="priceCollapse">
+    <input type="range" class="form-range mb-2" min="0" max="99999">
+    
+    <!-- Use a flex-wrap input group to prevent overflow -->
+    <div class="input-group input-group-sm">
+      <input type="number" class="form-control" placeholder="Min">
+      <input type="number" class="form-control" placeholder="Max">
+      <button class="btn btn-outline-secondary">Apply</button>
+    </div>
+  </div>
+</div>
+<hr>
+<!-- CONDITION -->
+  <div class="mb-4">
+    <h6 class="d-flex justify-content-between align-items-center">
+      <span>Condition</span>
+      <button class="btn btn-sm p-0" data-bs-toggle="collapse" data-bs-target="#conditionCollapse">
+        <i class="fa fa-chevron-down"></i>
+      </button>
+    </h6>
+    <div class="collapse show" id="conditionCollapse">
+      <div class="form-check"><input class="form-check-input" type="radio" name="condition" id="cond1"><label class="form-check-label" for="cond1">Any</label></div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="condition" id="cond2"><label class="form-check-label" for="cond2">Brand New</label></div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="condition" id="cond3"><label class="form-check-label" for="cond3">Refurbished</label></div>
+    </div>
+  </div>
+<hr>
+  <!-- RATINGS -->
+  <div class="mb-4">
+    <h6 class="d-flex justify-content-between align-items-center">
+      <span>Ratings</span>
+      <button class="btn btn-sm p-0" data-bs-toggle="collapse" data-bs-target="#ratingsCollapse">
+        <i class="fa fa-chevron-down"></i>
+      </button>
+    </h6>
+    <div class="collapse show" id="ratingsCollapse">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="star5">
+        <label class="form-check-label" for="star5"><span class="text-warning">★★★★★</span></label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="star4">
+        <label class="form-check-label" for="star4"><span class="text-warning">★★★★☆</span></label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="star3">
+        <label class="form-check-label" for="star3"><span class="text-warning">★★★☆☆</span></label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="star2">
+        <label class="form-check-label" for="star2"><span class="text-warning">★★☆☆☆</span></label>
+      </div>
+    </div>
+  </div>
+  <hr>
+</div>
+
+
+
+    <!-- Main Content -->
+    <div class="col-md-9 p-4">
+      <div class="border rounded p-3 mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center">
+    <!-- Left: Item count -->
+    <div class="mb-2 mb-md-0">
+      12,911 items in <strong>Mobile accessory</strong>
+    </div>
+
+    <!-- Right: Filters -->
+    <div class="d-flex align-items-center gap-2">
+      <div class="form-check mb-0">
+        <input class="form-check-input" type="checkbox" id="verifiedCheck">
+        <label class="form-check-label" for="verifiedCheck">Verified only</label>
+      </div>
+
+      <select class="form-select w-auto">
+        <option>Featured</option>
+        <option>Newest</option>
+      </select>
+
+      <div class="btn-group" role="group">
+        <a href="product-grid.html"><button type="button" class="btn btn-outline-dark" title="Grid View">
+          <i class="fa-solid fa-grip"></i>
+        </button>
+        </a>
+        <a href="product-list.html"><button type="button" class="btn btn-outline-dark" title="List View">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Product Cards -->
+      <div class="d-flex flex-column gap-3">
+        <div class="product-card"
+          data-category="Smartphones" 
+          data-brand="Apple"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+
+         <a href="webdetailtech.html"> <img src="image/tech/1.jpg" alt="" class="product-img"></a>
+          <div class="product-info">
+            <h6>Iphone 14 Pro Max</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+            <p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit, sed do eiusmod...</p>
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal1">View details</a>
+          </div>
+        </div>
+
+        <!-- Repeat similar product-card blocks -->
+          <div class="product-card"
+          data-category="Smartphones" 
+          data-brand="Redmi"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"> <img src="image/tech/3.jpg" alt="" class="product-img"></a>
+          <div class="product-info">
+            <h6>Redmi</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+            <p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit, sed do eiusmod...</p>
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal2">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Smartphones" 
+          data-brand="SamSung"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"><img src="image/tech/2.jpg" alt="" class="product-img"></a> 
+          <div class="product-info">
+            <h6>SamSung Tablet s20</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+            <p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit, sed do eiusmod...</p>
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal3">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Electronics" 
+          data-brand="Lenovo"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"><img src="image/tech/7.jpg" alt="" class="product-img"></a> 
+          <div class="product-info">
+            <h6>Laptop</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+            <p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit, sed do eiusmod...</p>
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal4">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Electronics" 
+          data-brand="Apple"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+          <a href="webdetailtech.html"><img src="image/tech/8.jpg" alt="" class="product-img"></a>
+          <div class="product-info">
+            <h6>Smartwatch</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+            <p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit, sed do eiusmod...</p>
+              <a href="#" data-bs-toggle="modal" data-bs-target="#productModal5">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Electronics" 
+          data-brand="Apple"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"><img src="image/tech/9.jpg" alt="" class="product-img"></a> 
+          <div class="product-info">
+            <h6>Wireless Headphones</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+            <p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit, sed do eiusmod...</p>
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal6">View details</a>
+          </div>
+        </div>
+      </div>
+
+            <!-- Modal -->
+<div class="modal fade" id="productModal1" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">Iphone 14 Pro Max</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/1.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Canon EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+          <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "Iphone 14 Pro Max",
+            price: 29.99,
+            image: "Image/tech/1.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="productModal2" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">SamSung Galaxy S3 22 Ultra</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/3.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This galaxy EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+          <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "SamSung Galaxy S3 22 Ultra",
+            price: 299.99,
+            image: "Image/tech/3.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="productModal3" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">SamSung Tablet s20</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/2.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Canon EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+           <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "SamSung Tablet s20",
+            price: 299.99,
+            image: "Image/tech/2.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="productModal4" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">Laptop</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/7.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Galaxy EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+          <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "Laptop",
+            price: 299.99,
+            image: "Image/tech/7.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="productModal5" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">Smartwatch</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/8.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Canon EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+          <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "Smartwatch",
+            price: 299.99,
+            image: "Image/tech/8.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+
+<div class="modal fade" id="productModal6" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">Headphones</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/9.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Canon EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+           <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "HeadPhones",
+            price: 299.99,
+            image: "Image/tech/9.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="productModal7" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">Laptop</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/7.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Canon EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+          <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "Laptop",
+            price: 299.99,
+            image: "Image/tech/7.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="productModal8" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">Smartwatch</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/8.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Canon EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+          <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "Smartwatch",
+            price: 299.99,
+            image: "Image/tech/8.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="productModal9" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="productModal1Label">Wireless Headphones</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img src="image/tech/9.jpg" alt="Canon Camera" class="img-fluid rounded" style="max-width: 250px;">
+        <div>
+          <p><strong>Price:</strong> $998.00 <small class="text-muted text-decoration-line-through">$1188.00</small></p>
+          <p><strong>Rating:</strong> ★★★★☆ 7.5</p>
+          <p>This Canon EOS 2000 DSLR camera comes with a 10x optical zoom and professional image quality, ideal for hobbyist and semi-pro photographers.</p>
+           <a href="#" class="btn btn-primary w-100" onclick='addToCart({
+            title: "Wireless Headphones",
+            price: 299.99,
+            image: "Image/tech/9.jpg"
+            })'>Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+   
+     <!-- Pagination Section -->
+<div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+
+  <!-- Show Dropdown -->
+  <div>
+    <select class="form-select w-auto">
+      <option>Show 10</option>
+      <option>Show 20</option>
+     
+    </select>
+  </div>
+
+  <!-- Pagination -->
+  <nav>
+    <ul class="pagination mb-0 ">
+      <li class="page-item">
+        <a class="page-link text-dark" href="product-list.html" aria-label="Previous">
+          <span aria-hidden="true">&laquo;</span> <!-- Left arrow -->
+        </a>
+      </li>
+      <li class="page-item active "><a class="page-link text-dark" style="background-color: rgb(244, 243, 243);" href="#">1</a></li>
+      <li class="page-item"><a class="page-link  text-dark" href="product-list2.html">2</a></li>
+     
+      <li class="page-item">
+        <a class="page-link text-dark" href="product-list1.html" aria-label="Next">
+          <span aria-hidden="true">&raquo;</span> <!-- Right arrow -->
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+</div>
+
+    </div>
+    </div>
+  </div>
+
+  
+<!-- Product List -->
+
+      <!-- Product Cards -->
+      <div class="d-flex flex-column gap-3 d-lg-none">
+        <div class="product-card"
+          data-category="Smartphones" 
+          data-brand="Apple"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+
+         <a href="webdetailtech.html"> <img src="image/tech/1.jpg" alt="" class="product-img"></a>
+          <div class="product-info">
+            <h6>Iphone 14 Pro Max</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal1">View details</a>
+          </div>
+        </div>
+
+        <!-- Repeat similar product-card blocks -->
+          <div class="product-card"
+          data-category="Smartphones" 
+          data-brand="Redmi"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"> <img src="image/tech/3.jpg" alt="" class="product-img"></a>
+          <div class="product-info">
+            <h6>Redmi</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+          
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal2">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Smartphones" 
+          data-brand="SamSung"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"><img src="image/tech/2.jpg" alt="" class="product-img"></a> 
+          <div class="product-info">
+            <h6>SamSung Tablet s20</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal3">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Electronics" 
+          data-brand="Lenovo"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"><img src="image/tech/7.jpg" alt="" class="product-img"></a> 
+          <div class="product-info">
+            <h6>Laptop</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+           
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal4">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Electronics" 
+          data-brand="Apple"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+          <a href="webdetailtech.html"><img src="image/tech/8.jpg" alt="" class="product-img"></a>
+          <div class="product-info">
+            <h6>Smartwatch</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+           
+              <a href="#" data-bs-toggle="modal" data-bs-target="#productModal5">View details</a>
+          </div>
+        </div>
+         <div class="product-card"
+          data-category="Electronics" 
+          data-brand="Apple"
+          data-feature="Metallic" 
+          data-price="899" 
+          data-condition="Brand New"
+          data-rating="5">
+         <a href="webdetailtech.html"><img src="image/tech/9.jpg" alt="" class="product-img"></a> 
+          <div class="product-info">
+            <h6>Wireless Headphones</h6>
+            <p class="mb-1">
+              <strong>$998.00</strong> <small class="text-muted text-decoration-line-through">$1188.00</small>
+            </p>
+            <p class="mb-1 rating "><span class="text-warning">★★★★☆ 7.5 </span>&nbsp;&nbsp; 154 orders &nbsp;&nbsp; <span class="text-success">Free Shipping</span></p>
+ 
+             <a href="#" data-bs-toggle="modal" data-bs-target="#productModal6">View details</a>
+          </div>
+        </div>
+      </div>
+
+
+<!-- Recommendations -->
+<div class="container my-4 d-md-none">
+  <h6 class="fw-bold mb-2">You may also like</h6>
+  <div class="recommend-scroll">
+    <div class="card p-2">
+      <img src="Image/interior/1.jpg" class="card-img-top" alt="">
+      <p class="small text-center mb-0">$10.30<br>Backpack</p>
+    </div>
+    <div class="card p-2">
+      <img src="Image/tech/8.jpg" class="card-img-top" alt="">
+      <p class="small text-center mb-0">$10.30<br>Smart Watch</p>
+    </div>
+     <div class="card p-2">
+      <img src="Image/cloth/2.jpg" class="card-img-top" alt="">
+      <p class="small text-center mb-0">$10.30<br>T-Shirt</p>
+    </div>
+     <div class="card p-2">
+      <img src="Image/cloth/3.jpg" class="card-img-top" alt="">
+      <p class="small text-center mb-0">$10.30<br>Jacket</p>
+    </div>
+  </div>
+</div>
+  <section class="py-5 border-top" style="background-color: lightgrey;">
+  <div class="container text-center">
+    <h5 class="fw-bold mb-2">Subscribe to our newsletter</h5>
+    <p class="text-muted mb-4">Get daily news on upcoming offers from many suppliers all over the world</p>
+    
+    <!-- Alert message placeholder -->
+    <div id="alertPlaceholder"></div>
+
+    <!-- Form -->
+    <form class="row justify-content-center g-2" id="subscribeForm">
+      <div class="col-md-6 col-10">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="fa-solid fa-envelope text-muted"></i>
+          </span>
+          <input type="email" class="form-control border-start-0" id="emailInput" aria-label="Email" placeholder="Email" required>
+        </div>
+      </div>
+      <div class="col-md-2 col-4">
+        <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+<footer class="bg-light text-secondary pt-5">
+  <div class="container">
+    <div class="row gx-4 gy-5">
+      
+      <!-- Brand & Social -->
+      <div class="col-md-2">
+        <a class="navbar-brand text-dark d-flex align-items-center gap-2 mb-3" href="#">
+          <i class="fa-solid fa-bag-shopping text-white bg-primary p-1 rounded"></i>
+          <span class="fw-bold fs-5 text-primary" >Brand</span>
+        </a>
+        <p class="small mb-3">Best information about the company gives here but now.</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+ <!-- About -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">About</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">About us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Find Store</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Categories</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Partnership -->
+
+        <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">Partnership</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">About us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Find Store</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Categories</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Information -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">Information</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Help Center</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Money Refund</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">shipping</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- For Users -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-bold mb-3">For Users</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none">Login</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">register</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Settings</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">My Orders</a></li>
+        </ul>
+      </div>
+      <!-- Get the App -->
+<!-- Get the App (Adjusted to col-md-3 to fit the row properly) -->
+<div class="col-12 col-md-2">
+  <h6 class="text-uppercase fw-bold mb-3">Get App</h6>
+  <div class="d-flex flex-column gap-2">
+    <!-- App Store -->
+    <a href="#" class="d-flex align-items-center bg-dark text-white rounded-2 p-2 text-decoration-none">
+      <i class="fa-brands fa-apple fs-4 me-2"></i>
+      <div>
+        <small class="d-block lh-1">Download on the</small>
+        <strong class="lh-1">App Store</strong>
+      </div>
+    </a>
+
+    <!-- Google Play -->
+    <a href="#" class="d-flex align-items-center bg-dark text-white rounded-2 p-2 text-decoration-none">
+      <i class="fa-brands fa-google-play fs-4 me-2"></i>
+      <div>
+        <small class="d-block lh-1">Get it on</small>
+        <strong class="lh-1">Google Play</strong>
+      </div>
+    </a>
+  </div>
+</div>
+
+      
+    </div>
+
+    <hr class="mt-5 border-secondary" />
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small pb-3">
+      <p class="mb-2 mb-md-0">© 2025 Ecommerce</p>
+      <div class="d-flex gap-4">
+       <div class="footer-flag-dropdown dropdown me-2">
+  <button id="flagdropdown" class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2 px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="countryName">English</span>
+    <img class="flagImage" src="flags/Property 1=US.png" alt="US Flag" width="20" height="14">
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end p-2" id="flagMenu" style="min-width: 180px;">
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AE.png" width="20" height="14" alt="">UAE</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=AU.png" width="20" height="14" alt="">Australia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=CN.png" width="20" height="14" alt="">China</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DE.png" width="20" height="14" alt="">Germany</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=DK.png" width="20" height="14" alt="">Denmark</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=FR.png" width="20" height="14" alt="">France</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=RU.png" width="20" height="14" alt="">Russia</a></li>
+    <li><a class="dropdown-item d-flex align-items-center gap-2 flag-option" href="#"><img src="flags/Property 1=US.png" width="20" height="14" alt="">United States</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="#">More countries...</a></li>
+  </ul>
+</div>
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Attach submit for both forms
+  ["desktop", "mobile"].forEach(prefix => {
+    const form = document.getElementById(`${prefix}SearchForm`);
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const query = document.getElementById(`${prefix}SearchInput`).value.trim();
+        const category = document.getElementById(`${prefix}SelectedCategory`).value;
+        if (query !== "") {
+          window.location.href = `search.html?query=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}`;
+        } else {
+          alert("Please enter a search term.");
+        }
+      });
+    }
+  });
+
+  // Dropdown handling (shared for both desktop & mobile)
+  document.querySelectorAll(".dropdown-menu .category-option").forEach(option => {
+    option.addEventListener("click", function (e) {
+      e.preventDefault();
+      const selected = this.textContent.trim();
+
+      // Update desktop dropdown + hidden input if present
+      const desktopBtn = document.getElementById("desktopCategoryDropdown");
+      const desktopInput = document.getElementById("desktopSelectedCategory");
+      if (desktopBtn && desktopInput) {
+        desktopBtn.textContent = selected;
+        desktopInput.value = selected;
+      }
+
+      // Update mobile dropdown + hidden input if present
+      const mobileBtn = document.getElementById("mobileCategoryDropdown");
+      const mobileInput = document.getElementById("mobileSelectedCategory");
+      if (mobileBtn && mobileInput) {
+        mobileBtn.textContent = selected;
+        mobileInput.value = selected;
+      }
+    });
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    const flagOptions = document.querySelectorAll(".flag-option");
+    const countryName = document.getElementById("countryName");
+    const flagImage = document.getElementById("flagImage");
+
+    flagOptions.forEach(option => {
+      option.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const selectedFlag = this.querySelector("img").getAttribute("src");
+        const selectedCountry = this.textContent.trim();
+
+        flagImage.src = selectedFlag;
+        countryName.textContent = selectedCountry;
+      });
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const footerDropdown = document.querySelector(".footer-flag-dropdown");
+
+    if (!footerDropdown) return; // if footer doesn't exist, exit
+
+    const flagOptions = footerDropdown.querySelectorAll(".flag-option");
+    const countryName = footerDropdown.querySelector(".countryName");
+    const flagImage = footerDropdown.querySelector(".flagImage");
+
+    flagOptions.forEach(option => {
+      option.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const selectedFlag = this.querySelector("img").getAttribute("src");
+        const selectedCountry = this.textContent.trim();
+
+        flagImage.src = selectedFlag;
+        countryName.textContent = selectedCountry;
+      });
+    });
+  });
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+    document.addEventListener("DOMContentLoaded", function () {
+    const footerDropdown = document.querySelector(".footer-flag-dropdown");
+
+    if (!footerDropdown) return; // if footer doesn't exist, exit
+
+    const flagOptions = footerDropdown.querySelectorAll(".flag-option");
+    const countryName = footerDropdown.querySelector(".countryName");
+    const flagImage = footerDropdown.querySelector(".flagImage");
+
+    flagOptions.forEach(option => {
+      option.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const selectedFlag = this.querySelector("img").getAttribute("src");
+        const selectedCountry = this.textContent.trim();
+
+        flagImage.src = selectedFlag;
+        countryName.textContent = selectedCountry;
+      });
+    });
+  });
+ 
+// Form submission logic
+document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const emailInput = document.getElementById('emailInput');
+  const alertPlaceholder = document.getElementById('alertPlaceholder');
+  const email = emailInput.value.trim();
+
+  // Simple email validation
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (!isValidEmail) {
+    showAlert('Please enter a valid email address.', 'danger');
+    return;
+  }
+
+  // Simulate success (you could send data to server here)
+  showAlert('Thank you for subscribing!', 'success');
+  emailInput.value = '';
+});
+
+// Show alert messages
+function showAlert(message, type) {
+  const alertPlaceholder = document.getElementById('alertPlaceholder');
+  alertPlaceholder.innerHTML = `
+    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+      ${message}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  `;
+}
+
+   function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const existing = cart.find(item => item.title === product.title);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ ...product, quantity: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${product.title} added to cart!`);
+}
+
+
+
+  const filters = {
+    category: new Set(),
+    brand: new Set(),
+    feature: new Set(),
+    condition: null,
+    rating: new Set(),
+    minPrice: null,
+    maxPrice: null
+  };
+
+  const productCards = document.querySelectorAll('.product-card');
+
+  function applyFilters() {
+    productCards.forEach(card => {
+      const category = card.dataset.category;
+      const brand = card.dataset.brand;
+      const feature = card.dataset.feature;
+      const price = parseFloat(card.dataset.price);
+      const condition = card.dataset.condition;
+      const rating = parseInt(card.dataset.rating);
+
+      let visible = true;
+
+      // Category filter
+      if (filters.category.size && !filters.category.has(category)) visible = false;
+
+      // Brand filter
+      if (filters.brand.size && !filters.brand.has(brand)) visible = false;
+
+      // Feature filter
+      if (filters.feature.size && !filters.feature.has(feature)) visible = false;
+
+      // Condition filter
+      if (filters.condition && filters.condition !== condition) visible = false;
+
+      // Rating filter
+      if (filters.rating.size && !filters.rating.has(rating)) visible = false;
+
+      // Price filter
+      if ((filters.minPrice && price < filters.minPrice) ||
+          (filters.maxPrice && price > filters.maxPrice)) {
+        visible = false;
+      }
+
+      card.style.display = visible ? "block" : "none";
+    });
+  }
+
+  // Listen to checkboxes
+  document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+      const id = checkbox.id;
+      const value = checkbox.nextElementSibling.textContent.trim();
+
+      if (id.startsWith('cat')) {
+        checkbox.checked ? filters.category.add(value) : filters.category.delete(value);
+      } else if (id.startsWith('brand')) {
+        checkbox.checked ? filters.brand.add(value) : filters.brand.delete(value);
+      } else if (id.startsWith('feature')) {
+        checkbox.checked ? filters.feature.add(value) : filters.feature.delete(value);
+      } else if (id.startsWith('star')) {
+        const rating = parseInt(value.replace(/[^★]/g, '').length);
+        checkbox.checked ? filters.rating.add(rating) : filters.rating.delete(rating);
+      }
+
+      applyFilters();
+    });
+  });
+
+  // Listen to condition radio buttons
+  document.querySelectorAll('input[name="condition"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const value = radio.nextElementSibling.textContent.trim();
+      filters.condition = value === "Any" ? null : value;
+      applyFilters();
+    });
+  });
+
+  // Listen to price inputs
+  const minPriceInput = document.querySelector('input[placeholder="Min"]');
+  const maxPriceInput = document.querySelector('input[placeholder="Max"]');
+  const applyBtn = document.querySelector('button.btn-outline-secondary');
+
+  applyBtn.addEventListener('click', () => {
+    filters.minPrice = parseFloat(minPriceInput.value) || null;
+    filters.maxPrice = parseFloat(maxPriceInput.value) || null;
+    applyFilters();
+  });
+
+
+  </script>
+</body>
+</html>

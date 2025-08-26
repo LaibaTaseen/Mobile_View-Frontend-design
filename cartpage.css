@@ -1,0 +1,23 @@
+/* Mobile adjustments */
+@media (max-width: 767.98px) {
+  .static-cart-item .card-body {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .static-cart-item img {
+    width: 80px;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .static-cart-item .text-end {
+    text-align: left !important;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .static-cart-item .form-select {
+    width: 120px;
+  }
+}
